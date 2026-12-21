@@ -92,14 +92,15 @@ tráfico (y alimenta a ChatGPT/Copilot, que usan el índice de Bing).
 ## Cola de publicación — blog de Panamá
 
 Prioridad acordada en el plan de refrescamiento de septiembre de 2026. Ya publicados en `/pty/blog`:
-`automatizacion-n8n-pymes-panama`, `sistemas-a-medida-pymes-panama` y
-`camaras-seguridad-negocio-panama`.
+`automatizacion-n8n-pymes-panama`, `sistemas-a-medida-pymes-panama`,
+`camaras-seguridad-negocio-panama` y `php2shell-cve-2026-109618-109619-que-hacer` (22 oct 2026,
+fuera de esta cola).
 
 | # | Slug | Estado |
 |---|------|--------|
-| 1 | `resolucion-dgi-201-6299-que-cambia` | Borrador escrito, pendiente de revisar cifras y cargar en el admin |
+| 1 | `resolucion-dgi-201-6299-que-cambia` | Borrador en el admin; pendiente de revisar cifras contra la resolución. En pausa desde el 21 dic 2026 |
 | 2 | `software-para-restaurantes-panama` | Pendiente |
-| 3 | `sistema-para-taller-mecanico-panama` | Pendiente |
+| 3 | `sistema-para-taller-mecanico-panama` | Escrito el 21 dic 2026; en revisión de Kenny antes de cargarlo en el admin (`C:\kenny\_salidas-claude\blog-prooq-pty\`) |
 | 4 | `cctv-para-negocios-panama-guia` | Pendiente; evaluar si se solapa con `camaras-seguridad-negocio-panama` |
 | 5 | `cuanto-cuesta-cablear-una-oficina-en-panama` | Pendiente |
 | 6 | `control-de-acceso-para-oficinas-panama` | Pendiente |
