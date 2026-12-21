@@ -1,0 +1,9 @@
+# api/ vive dentro de public_html de prooq.com, así que sin esto todo lo de
+# aquí (downloads/, vendor/, src/, bin/, composer.json) se sirve por
+# https://prooq.com/api/... El API real entra solo por api.prooq.com, cuyo
+# document root es api/public/ (con su propio .htaccess, que no hereda estas
+# reglas). Cualquier otro host que llegue a esta carpeta recibe 403.
+# Las descargas se sirven solo por /api/downloads/{id}/file, que las cuenta.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} !^api\.prooq\.com(:[0-9]+)?$ [NC]
+RewriteRule ^ - [F]

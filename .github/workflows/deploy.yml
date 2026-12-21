@@ -48,7 +48,8 @@ jobs:
           SSH_CMD="ssh -p $PORT -o StrictHostKeyChecking=accept-new"
           # api.prooq.com tiene su document root en public_html/api/public,
           # entonces el resto del Slim (src/, vendor/, composer.json) vive a
-          # nivel api/ (un dir arriba), fuera del directorio web-accessible.
+          # nivel api/ (un dir arriba). Ojo: api/ sigue dentro de public_html
+          # de prooq.com; lo que la cierra por prooq.com/api/ es api/.htaccess.
           API_ROOT="$SSH_USER@$SSH_HOST:~/domains/prooq.com/public_html/api"
 
           # 1) api/public/ → ~/.../api/public/ (web-accessible)
@@ -65,6 +66,12 @@ jobs:
           # no se instala con composer en dev (no hay PHP 8.3 local).
           rsync -av -e "$SSH_CMD" \
             api/composer.json "$API_ROOT/"
+
+          # 3b) .htaccess de api/: niega todo lo que llegue por prooq.com/api/
+          # (api/ esta dentro de public_html de prooq.com). api.prooq.com no
+          # pasa por aqui: su docroot es api/public/.
+          rsync -av -e "$SSH_CMD" \
+            api/.htaccess "$API_ROOT/"
 
           # 4) bin/ (runner de migraciones) → ~/.../api/bin/ (fuera del docroot)
           rsync -av --delete -e "$SSH_CMD" \
