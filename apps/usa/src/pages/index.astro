@@ -1,7 +1,7 @@
 ---
 import { GROUP_EXPERIENCE_YEARS } from '@prooq/config/company';
 import { getTeam } from '@prooq/data-client/team';
-import { ConstellationNetwork, ContactForm, Hero } from '@prooq/ui';
+import { ConstellationNetwork, ContactForm, Hero, WebPortfolio } from '@prooq/ui';
 import { HOME_SERVICES } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -39,65 +39,6 @@ try {
 } catch (err) {
   console.warn('[team] getTeam failed, usando fallback:', err);
 }
-
-const portfolio = [
-  {
-    name: 'aerovisionstudio.com',
-    description: 'Drone services, aerial photography and audiovisual production.',
-    url: 'https://aerovisionstudio.com',
-  },
-  {
-    name: 'prooq.com',
-    description: 'Technology solutions, electronic security, infrastructure and systems.',
-    url: 'https://prooq.com',
-  },
-  {
-    name: 'bgselectrician.com',
-    description: 'Manpower & staffing for electrical contractors.',
-    url: 'https://bgselectrician.com',
-  },
-  {
-    name: 'mansionperruna.com',
-    description: 'Premium dog hotel, daycare and pet services.',
-    url: 'https://mansionperruna.com',
-  },
-  { name: 'vieniqua.com', description: 'Italian restaurant.', url: 'https://vieniqua.com' },
-  {
-    name: 'cleanfactorypty.com',
-    description: 'Professional sneaker cleaning services.',
-    url: 'https://cleanfactorypty.com',
-  },
-  {
-    name: 'varasgrillandbar.com',
-    description: 'Restaurant, bar and grill with digital menu and reservations.',
-    url: 'https://varasgrillandbar.com',
-  },
-  {
-    name: 'makanolake.com',
-    description: 'Agro-tourism cabins by Lake San Carlos.',
-    url: 'https://makanolake.com',
-  },
-  {
-    name: 'tallerqsexpress.com',
-    description: 'Auto shop, quick mechanics and diagnostics.',
-    url: 'https://tallerqsexpress.com',
-  },
-  {
-    name: 'bootsgloves.com',
-    description: 'Professional demolition, debris removal and cleanup in Atlanta, GA.',
-    url: 'https://bootsgloves.com',
-  },
-  {
-    name: 'dastvnetwork.com',
-    description: 'Marketing technology and digital advertising.',
-    url: 'https://dastvnetwork.com',
-  },
-  {
-    name: 'bgs50.com',
-    description: 'Platform of services and solutions for industry.',
-    url: 'https://bgs50.com',
-  },
-] as const;
 
 const locationDetails = [
   { icon: '📍', title: 'Main Office', text: '2512 N 72nd Ct, Elmwood Park, IL' },
@@ -190,22 +131,7 @@ const locationDetails = [
 
   <section id="portafolio" class="section section-portfolio">
     <div class="section-container">
-      <h2 class="section-title fade-in">Web Portfolio</h2>
-      <p class="section-subtitle fade-in">
-        A selection of websites designed and developed by our team. Each project reflects our
-        commitment to innovation, quality and technical excellence.
-      </p>
-      <div class="portfolio-grid">
-        {portfolio.map((p) => (
-          <article class="portfolio-card fade-in">
-            <h3>{p.name}</h3>
-            <p>{p.description}</p>
-            <a href={p.url} target="_blank" rel="noopener noreferrer" class="portfolio-link">
-              Visit site →
-            </a>
-          </article>
-        ))}
-      </div>
+      <WebPortfolio lang="en" compact moreHref={`${BASE}clients`} />
     </div>
   </section>
 

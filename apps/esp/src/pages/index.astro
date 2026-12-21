@@ -1,7 +1,7 @@
 ---
 import { GROUP_EXPERIENCE_YEARS } from '@prooq/config/company';
 import { getTeam } from '@prooq/data-client/team';
-import { ContactForm, Hero, Nebula } from '@prooq/ui';
+import { ContactForm, Hero, Nebula, WebPortfolio } from '@prooq/ui';
 import { HOME_SERVICES } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -57,70 +57,6 @@ try {
 } catch (err) {
   console.warn('[team] getTeam failed, usando fallback:', err);
 }
-
-const portfolio = [
-  {
-    name: 'aerovisionstudio.com',
-    description: 'Servicios de drones, fotografía aérea y producción audiovisual.',
-    url: 'https://aerovisionstudio.com',
-  },
-  {
-    name: 'prooq.com',
-    description: 'Soluciones tecnológicas, seguridad electrónica, infraestructura y sistemas.',
-    url: 'https://prooq.com',
-  },
-  {
-    name: 'bgselectrician.com',
-    description: 'Manpower & Staffing para contratistas eléctricos.',
-    url: 'https://bgselectrician.com',
-  },
-  {
-    name: 'mansionperruna.com',
-    description: 'Hotel canino, guardería y servicios premium para mascotas.',
-    url: 'https://mansionperruna.com',
-  },
-  {
-    name: 'vieniqua.com',
-    description: 'Restaurante de comida italiana.',
-    url: 'https://vieniqua.com',
-  },
-  {
-    name: 'cleanfactorypty.com',
-    description: 'Servicios profesionales de limpieza de zapatillas.',
-    url: 'https://cleanfactorypty.com',
-  },
-  {
-    name: 'varasgrillandbar.com',
-    description: 'Restaurante, bar y parrilla con menú y reservas digitales.',
-    url: 'https://varasgrillandbar.com',
-  },
-  {
-    name: 'makanolake.com',
-    description: 'Cabañas agroturísticas junto al Lago San Carlos.',
-    url: 'https://makanolake.com',
-  },
-  {
-    name: 'tallerqsexpress.com',
-    description: 'Taller automotriz, mecánica rápida y diagnósticos.',
-    url: 'https://tallerqsexpress.com',
-  },
-  {
-    name: 'bootsgloves.com',
-    description:
-      'Servicios profesionales de demolición, retiro de escombros y limpieza en Atlanta, Georgia.',
-    url: 'https://bootsgloves.com',
-  },
-  {
-    name: 'dastvnetwork.com',
-    description: 'Tecnología de marketing y publicidad digital.',
-    url: 'https://dastvnetwork.com',
-  },
-  {
-    name: 'bgs50.com',
-    description: 'Plataforma de servicios y soluciones para la industria.',
-    url: 'https://bgs50.com',
-  },
-] as const;
 
 const locationDetails = [
   { icon: '📍', title: 'Sede Principal', text: 'Cádiz, Andalucía' },
@@ -222,22 +158,7 @@ const locationDetails = [
 
   <section id="portafolio" class="section section-portfolio">
     <div class="section-container">
-      <h2 class="section-title fade-in">Portafolio Web</h2>
-      <p class="section-subtitle fade-in">
-        Una selección de sitios web diseñados y desarrollados por nuestro equipo en PROOQ España.
-        Cada proyecto refleja nuestro compromiso con la innovación, la calidad y la excelencia técnica.
-      </p>
-      <div class="portfolio-grid">
-        {portfolio.map((p) => (
-          <article class="portfolio-card fade-in">
-            <h3>{p.name}</h3>
-            <p>{p.description}</p>
-            <a href={p.url} target="_blank" rel="noopener noreferrer" class="portfolio-link">
-              Visitar sitio →
-            </a>
-          </article>
-        ))}
-      </div>
+      <WebPortfolio compact moreHref={`${BASE}clientes`} />
     </div>
   </section>
 

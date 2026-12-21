@@ -3,14 +3,21 @@
  * Portafolio web: tarjetas con la captura de cada sitio dentro de una ventana
  * de navegador, su nombre, una línea de descripción y el enlace. Al pasar el
  * mouse la captura se desplaza hasta el pie de la página.
+ *
+ * compact: para la portada. Capturas más chicas, solo el nombre y un enlace a
+ * la página de clientes (moreHref), donde está la versión completa. Muestra
+ * los primeros 12, que llenan filas de 6, 4, 3 o 2 sin dejar uno suelto.
  */
 import { WEB_PORTFOLIO } from './data/web-portfolio';
 
 export interface Props {
   lang?: 'es' | 'en';
+  compact?: boolean;
+  /** Enlace "ver todos" bajo la grilla compacta (página de clientes). */
+  moreHref?: string;
 }
 
-const { lang = 'es' } = Astro.props;
+const { lang = 'es', compact = false, moreHref } = Astro.props;
 
 const COPY = {
   es: {
@@ -18,25 +25,28 @@ const COPY = {
     lead: 'Sitios que diseñamos, desarrollamos y mantenemos para nuestros clientes en Panamá y Estados Unidos.',
     alt: 'Captura del sitio',
     visit: 'Visitar sitio',
+    more: 'Ver el portafolio completo →',
   },
   en: {
     title: 'Web portfolio',
     lead: 'Websites we design, build and maintain for our clients in Panama and the United States.',
     alt: 'Screenshot of the website',
     visit: 'Visit website',
+    more: 'See the full portfolio →',
   },
 } as const;
 
 const t = COPY[lang];
+const sites = compact ? WEB_PORTFOLIO.slice(0, 12) : WEB_PORTFOLIO;
 const host = (url: string): string => new URL(url).hostname.replace(/^www\./, '');
 ---
 
-<div class="web-portfolio">
+<div class:list={['web-portfolio', { compact }]}>
   <h2 class="section-title fade-in">{t.title}</h2>
   <p class="section-subtitle fade-in">{t.lead}</p>
 
   <div class="sites">
-    {WEB_PORTFOLIO.map((s) => (
+    {sites.map((s) => (
       <a class="site fade-in" href={s.url} target="_blank" rel="noopener" aria-label={`${t.visit}: ${s.client}`}>
         <span class="browser">
           <span class="browser-bar" aria-hidden="true">
@@ -56,11 +66,17 @@ const host = (url: string): string => new URL(url).hostname.replace(/^www\./, ''
         </span>
         <span class="site-meta">
           <strong>{s.client}</strong>
-          <span>{s.description[lang]}</span>
+          {!compact && <span>{s.description[lang]}</span>}
         </span>
       </a>
     ))}
   </div>
+
+  {compact && moreHref && (
+    <p class="more fade-in">
+      <a href={moreHref} class="portfolio-link">{t.more}</a>
+    </p>
+  )}
 </div>
 
 <style>
@@ -69,7 +85,7 @@ const host = (url: string): string => new URL(url).hostname.replace(/^www\./, ''
   }
 
   /* Va debajo del h1 de la página: un nivel más chico para que no compitan. */
-  .web-portfolio .section-title {
+  .web-portfolio:not(.compact) .section-title {
     font-size: 1.5rem;
   }
 
@@ -172,6 +188,49 @@ const host = (url: string): string => new URL(url).hostname.replace(/^www\./, ''
     color: var(--color-text-muted);
   }
 
+  /* Portada: la sección ya es de primer nivel, así que el h2 queda a tamaño normal. */
+  .web-portfolio.compact {
+    margin: 0;
+  }
+
+  .compact .sites {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem 1rem;
+  }
+
+  .compact .site {
+    gap: 0.6rem;
+  }
+
+  .compact .browser-bar {
+    gap: 5px;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .compact .browser-bar i {
+    width: 6px;
+    height: 6px;
+  }
+
+  .compact .browser-url {
+    margin-left: 0.35rem;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.6rem;
+  }
+
+  .compact .screen {
+    aspect-ratio: 4 / 3;
+  }
+
+  .compact .site-meta strong {
+    font-size: 0.8rem;
+  }
+
+  .more {
+    margin: 2rem 0 0;
+    text-align: center;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .screen img {
       transition: none;
@@ -179,14 +238,30 @@ const host = (url: string): string => new URL(url).hostname.replace(/^www\./, ''
   }
 
   @media (max-width: 1000px) {
-    .sites {
+    .web-portfolio:not(.compact) .sites {
       grid-template-columns: repeat(2, 1fr);
+    }
+
+    .compact .sites {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .compact .sites {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 
   @media (max-width: 640px) {
-    .sites {
+    .web-portfolio:not(.compact) .sites {
       grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .compact .sites {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 </style>
