@@ -1,5 +1,6 @@
 ---
 import { type Client, getClients } from '@prooq/data-client/clients';
+import { WebPortfolio } from '@prooq/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 let clients: readonly Client[] = [];
@@ -17,6 +18,9 @@ try {
   <section class="section section-services clients-section">
     <div class="section-container">
       <h1 class="section-title fade-in">Our Clients</h1>
+
+      <WebPortfolio lang="en" />
+
       <p class="section-subtitle fade-in">
         More than {clients.length} companies and organizations trust PROOQ for their technology solutions.
         Each logo represents a project, a long-term relationship, and a commitment to technical excellence.
