@@ -17,3 +17,4 @@ export { default as VisitTracker } from './VisitTracker.astro';
 export { default as Starfield } from './Starfield.astro';
 export { default as Warp } from './Warp.astro';
 export { default as WebPortfolio } from './WebPortfolio.astro';
+export { WEB_PORTFOLIO } from './data/web-portfolio';

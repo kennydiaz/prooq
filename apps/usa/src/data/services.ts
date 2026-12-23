@@ -3,6 +3,8 @@
  * /services (catálogo completo) y la home (vista previa con enlace al catálogo).
  */
 export interface DigitalService {
+  /** Ancla en la página de servicios. La portada global enlaza a ella. */
+  id?: string;
   icon: string;
   title: string;
   description: string;
@@ -13,6 +15,7 @@ export interface DigitalService {
 export const SERVICES: readonly DigitalService[] = [
   {
     icon: '📹',
+    id: 'security',
     title: 'Electronic Security',
     description: 'Advanced solutions to protect your home and business.',
     features: [
@@ -24,6 +27,7 @@ export const SERVICES: readonly DigitalService[] = [
   },
   {
     icon: '🔌',
+    id: 'networks',
     title: 'Wired Networks',
     description: 'Installation and maintenance of high-quality structured cabling and networks.',
     features: [
@@ -41,6 +45,7 @@ export const SERVICES: readonly DigitalService[] = [
   },
   {
     icon: '🛠️',
+    id: 'support',
     title: 'Technical Support',
     description: 'Specialized technical support for all our services.',
     features: [
@@ -52,6 +57,7 @@ export const SERVICES: readonly DigitalService[] = [
   },
   {
     icon: '🤖',
+    id: 'automation',
     title: 'Automation & Smart Control',
     description: 'Solutions to automate processes, buildings, and security systems.',
     features: ['Building automation', 'IoT integration', 'Smart sensors', 'Process control'],

@@ -124,9 +124,12 @@ El blog vive en la base de datos (tabla `blog_posts`), no en archivos `.md` del 
 
 ## Notas técnicas
 
-- **hreflang**: cada home de país se declara como variante regional (es-PA, en-US, es-ES, es-VE)
-  con `x-default` al portal. Si en el futuro las sucursales dejan de ser equivalentes, revisar el
-  mapa `ALTERNATES` en `Seo.astro`.
+- **hreflang**: cada home de país se declara como variante regional (es-PA, en-US, es-ES, es-VE),
+  la portada global como `es` (`/`) y `en` (`/en/`), con `x-default` a `/`. El mapa es `ALTERNATES`
+  en `Seo.astro`.
+- **Portada global** ([GlobalHome.astro](apps/portal/src/components/GlobalHome.astro)): `/` manda a `/en/` si el
+  navegador está en inglés y la persona no eligió idioma. Los buscadores no se redirigen, para que
+  indexen las dos. Los enlaces de servicio usan las anclas `id` de `apps/<pais>/src/data/services.ts`.
 - **OG image**: hoy se reusa la foto del país (`/images/<pais>.jpg`). Una imagen OG diseñada por
   página es una mejora futura — se pasa con la prop `image` del `BaseLayout`/`Seo`.
 - **Favicons**: el set vive en [apps/portal/public/favicons/](apps/portal/public/favicons/) y se

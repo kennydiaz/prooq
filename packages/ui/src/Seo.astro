@@ -8,6 +8,8 @@ export interface Props {
   title: string;
   description: string;
   site?: SeoSite;
+  /** Idioma de la página. Por defecto el del sitio: USA en inglés, el resto en español. */
+  lang?: 'es' | 'en';
   /** OG image — ruta absoluta o relativa al dominio. Por defecto la imagen del país. */
   image?: string;
   type?: 'website' | 'article';
@@ -15,7 +17,15 @@ export interface Props {
   publishedDate?: string;
 }
 
-const { title, description, site = 'portal', image, type = 'website', publishedDate } = Astro.props;
+const {
+  title,
+  description,
+  site = 'portal',
+  lang = site === 'usa' ? 'en' : 'es',
+  image,
+  type = 'website',
+  publishedDate,
+} = Astro.props;
 
 // Dominio canónico. Astro.site === 'https://prooq.com' en las 5 apps.
 const ORIGIN = (Astro.site ?? new URL('https://prooq.com')).origin;
@@ -28,15 +38,16 @@ const path = Astro.url.pathname;
 const normalizedPath = /\.[a-z0-9]+$/i.test(path) ? path : path.replace(/\/?$/, '/');
 const canonical = abs(normalizedPath);
 
-// Idioma de la página: USA en inglés, el resto en español.
-const ogLocale = site === 'usa' ? 'en_US' : 'es_ES';
+const ogLocale = lang === 'en' ? 'en_US' : 'es_ES';
 
-// hreflang regional: cada home de país + x-default al portal.
+// hreflang: cada home de país, la portada global en español e inglés, y x-default a la portada.
 const ALTERNATES: { hreflang: string; path: string }[] = [
   { hreflang: 'es-PA', path: '/pty/' },
   { hreflang: 'en-US', path: '/usa/' },
   { hreflang: 'es-ES', path: '/esp/' },
   { hreflang: 'es-VE', path: '/ven/' },
+  { hreflang: 'es', path: '/' },
+  { hreflang: 'en', path: '/en/' },
   { hreflang: 'x-default', path: '/' },
 ];
 

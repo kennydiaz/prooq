@@ -3,6 +3,8 @@
  * /servicios (catálogo completo) y la home (vista previa con enlace al catálogo).
  */
 export interface DigitalService {
+  /** Ancla en la página de servicios. La portada global enlaza a ella. */
+  id?: string;
   icon: string;
   title: string;
   description: string;
@@ -13,6 +15,7 @@ export interface DigitalService {
 export const SERVICES: readonly DigitalService[] = [
   {
     icon: '💻',
+    id: 'web',
     title: 'Desarrollo Web',
     description:
       'Sitios web modernos, responsivos y optimizados. Desde landing pages hasta aplicaciones web complejas.',
@@ -27,6 +30,7 @@ export const SERVICES: readonly DigitalService[] = [
   },
   {
     icon: '🤖',
+    id: 'automatizacion',
     title: 'Agentes Inteligentes',
     description: 'Chatbots e IA conversacional para automatizar la atención al cliente 24/7.',
     features: [

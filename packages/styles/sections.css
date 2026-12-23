@@ -411,3 +411,12 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* Servicio al que se llega con ancla (/pty/servicios/#redes): libra el header fijo y se marca. */
+.service-card[id] {
+  scroll-margin-top: 9rem;
+}
+
+.service-card:target {
+  border-color: var(--color-brand-light);
+}

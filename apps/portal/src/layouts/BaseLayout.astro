@@ -7,9 +7,11 @@ export interface Props {
   description?: string;
   image?: string;
   lang?: 'es' | 'en';
+  /** Fuente de la página: la portada usa la misma de los sitios de país. */
+  font?: 'Poppins' | 'Montserrat';
 }
 
-const { title, description, image, lang = 'es' } = Astro.props;
+const { title, description, image, lang = 'es', font = 'Poppins' } = Astro.props;
 ---
 
 <!doctype html>
@@ -17,11 +19,12 @@ const { title, description, image, lang = 'es' } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Seo site="portal" {title} description={description ?? title} {image} />
+    <slot name="head" />
+    <Seo site="portal" {lang} {title} description={description ?? title} {image} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      href={`https://fonts.googleapis.com/css2?family=${font}:wght@400;500;600;700&display=swap`}
       rel="stylesheet"
     />
   </head>

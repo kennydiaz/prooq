@@ -1,0 +1,634 @@
+---
+/**
+ * Portada global de prooq.com, en español (/) y en inglés (/en/): qué hace PROOQ,
+ * los cuatro países a la vista, los servicios por país, portafolio y contacto.
+ */
+import { ContactForm, WEB_PORTFOLIO } from '@prooq/ui';
+import kit from '../data/kit-marca.json';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+type Code = 'pty' | 'usa' | 'esp' | 'ven';
+type Text = { es: string; en: string };
+
+const { lang } = Astro.props;
+
+const COUNTRIES: { code: Code; name: Text; short: Text; place: Text }[] = [
+  {
+    code: 'pty',
+    name: { es: 'Panamá', en: 'Panama' },
+    short: { es: 'Panamá', en: 'Panama' },
+    place: { es: 'Sede principal', en: 'Headquarters' },
+  },
+  {
+    code: 'usa',
+    name: { es: 'Estados Unidos', en: 'United States' },
+    short: { es: 'EE. UU.', en: 'USA' },
+    place: { es: 'Área de Chicago', en: 'Chicago area' },
+  },
+  {
+    code: 'esp',
+    name: { es: 'España', en: 'Spain' },
+    short: { es: 'España', en: 'Spain' },
+    place: { es: 'Cádiz', en: 'Cádiz' },
+  },
+  {
+    code: 'ven',
+    name: { es: 'Venezuela', en: 'Venezuela' },
+    short: { es: 'Venezuela', en: 'Venezuela' },
+    place: { es: 'Puerto La Cruz', en: 'Puerto La Cruz' },
+  },
+];
+
+// Solo países cuyo catálogo ofrece el servicio. Las anclas son los `id` de
+// apps/<pais>/src/data/services.ts; si cambian allá, se cambian aquí.
+const SERVICES: { name: Text; text: Text; links: Partial<Record<Code, string>> }[] = [
+  {
+    name: { es: 'Redes y cableado', en: 'Networks and cabling' },
+    text: {
+      es: 'Cableado estructurado, WiFi y configuración de equipos.',
+      en: 'Structured cabling, WiFi and equipment setup.',
+    },
+    links: {
+      pty: '/pty/servicios/#redes',
+      usa: '/usa/services/#networks',
+      ven: '/ven/servicios/#redes',
+    },
+  },
+  {
+    name: { es: 'Seguridad electrónica', en: 'Electronic security' },
+    text: {
+      es: 'Videovigilancia, control de acceso y alarmas.',
+      en: 'Video surveillance, access control and alarms.',
+    },
+    links: { pty: '/pty/servicios/#seguridad', usa: '/usa/services/#security' },
+  },
+  {
+    name: { es: 'Automatización e IA', en: 'Automation and AI' },
+    text: {
+      es: 'Procesos automáticos y agentes inteligentes.',
+      en: 'Automated processes and intelligent agents.',
+    },
+    links: {
+      pty: '/pty/servicios/#automatizacion',
+      usa: '/usa/services/#automation',
+      esp: '/esp/servicios/#automatizacion',
+      ven: '/ven/servicios/#automatizacion',
+    },
+  },
+  {
+    name: { es: 'Desarrollo web', en: 'Web development' },
+    text: {
+      es: 'Sitios y aplicaciones para empresas.',
+      en: 'Websites and applications for businesses.',
+    },
+    links: {
+      pty: '/pty/servicios/#web',
+      esp: '/esp/servicios/#web',
+      ven: '/ven/servicios/#web',
+    },
+  },
+  {
+    name: { es: 'Soporte técnico', en: 'Technical support' },
+    text: { es: 'Asistencia remota y presencial.', en: 'Remote and on-site assistance.' },
+    links: {
+      pty: '/pty/servicios/#soporte',
+      usa: '/usa/services/#support',
+      ven: '/ven/servicios/#soporte',
+    },
+  },
+  {
+    name: { es: 'SuiteHub', en: 'SuiteHub' },
+    text: {
+      es: 'Gestión para PYMEs con facturación electrónica.',
+      en: 'Small business management with electronic invoicing.',
+    },
+    links: { pty: '/pty/#suitehub' },
+  },
+];
+
+const FEATURED = ['Dakamar', 'Fortune', 'Vieni Qua', 'Mansión Perruna'];
+const sites = WEB_PORTFOLIO.filter((s) => FEATURED.includes(s.client));
+
+const COPY = {
+  es: {
+    other: { label: 'English', href: '/en/', lang: 'en' },
+    nav: { services: 'Servicios', work: 'Portafolio', contact: 'Contacto' },
+    title: 'Tecnología que hace crecer tu empresa',
+    lead: 'Redes, seguridad electrónica, automatización y software para empresas en Panamá, Estados Unidos, España y Venezuela.',
+    pick: 'Elige tu país',
+    near: 'Cerca de ti',
+    services: 'Qué hacemos y dónde',
+    servicesLead: 'Elige tu país y entra directo al servicio.',
+    work: 'Sitios que hemos hecho',
+    workLead: 'Los diseñamos, desarrollamos y mantenemos para clientes en Panamá y Estados Unidos.',
+    workMore: { label: 'Ver el portafolio completo', href: '/pty/clientes/' },
+    brand: { label: 'Recursos de marca', href: '/recursos-de-marca/' },
+  },
+  en: {
+    other: { label: 'Español', href: '/', lang: 'es' },
+    nav: { services: 'Services', work: 'Portfolio', contact: 'Contact' },
+    title: 'Technology that moves your business forward',
+    lead: 'Networks, electronic security, automation and software for businesses in Panama, the United States, Spain and Venezuela.',
+    pick: 'Choose your country',
+    near: 'Near you',
+    services: 'What we do and where',
+    servicesLead: 'Pick your country and go straight to the service.',
+    work: 'Websites we have built',
+    workLead: 'We design, build and maintain them for clients in Panama and the United States.',
+    workMore: { label: 'See the full portfolio', href: '/usa/clients/' },
+    brand: { label: 'Brand assets', href: '/brand-assets/' },
+  },
+};
+const t = COPY[lang];
+---
+
+<div class="home">
+  <header class="wrap top">
+    <a href={lang === 'es' ? '/' : '/en/'} aria-label="PROOQ">
+      <img
+        src={`/kit-de-marca/svg/prooq-logo-color-fondo-oscuro.svg?v=${kit.version}`}
+        alt="PROOQ"
+        width="90"
+        height="56"
+      />
+    </a>
+    <nav>
+      <a class="jump" href="#servicios">{t.nav.services}</a>
+      <a class="jump" href="#portafolio">{t.nav.work}</a>
+      <a class="jump" href="#contacto">{t.nav.contact}</a>
+      <a class="lang" href={t.other.href} hreflang={t.other.lang} lang={t.other.lang} data-lang={t.other.lang}>
+        {t.other.label}
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="intro">
+        <h1>{t.title}</h1>
+        <p>{t.lead}</p>
+      </div>
+      <h2 class="pick">{t.pick}</h2>
+      <div class="countries">
+        {COUNTRIES.map((c) => (
+          <a class="country" href={`/${c.code}/`} data-code={c.code}>
+            <img src={`/images/${c.code}.jpg`} alt="" width="600" height="368" />
+            <span class="near" hidden>{t.near}</span>
+            <span class="label">
+              <strong>{c.name[lang]}</strong>
+              <span>{c.place[lang]}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="servicios" class="light">
+      <div class="wrap">
+        <h2>{t.services}</h2>
+        <p class="sub">{t.servicesLead}</p>
+        <ul class="services">
+          {SERVICES.map((s) => (
+            <li>
+              <h3>{s.name[lang]}</h3>
+              <p>{s.text[lang]}</p>
+              <div class="where">
+                {COUNTRIES.filter((c) => s.links[c.code]).map((c) => (
+                  <a href={s.links[c.code]} aria-label={`${s.name[lang]}, ${c.name[lang]}`}>
+                    {c.short[lang]}
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="portafolio" class="wrap">
+      <h2>{t.work}</h2>
+      <p class="sub">{t.workLead}</p>
+      <div class="sites">
+        {sites.map((s) => (
+          <a href={s.url} target="_blank" rel="noopener">
+            <img
+              src={s.image.src}
+              width={s.image.width}
+              height={s.image.height}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+            <strong>{s.client}</strong>
+            <span>{s.description[lang]}</span>
+          </a>
+        ))}
+      </div>
+      <a class="more" href={t.workMore.href}>{t.workMore.label} →</a>
+    </section>
+
+    <div class="contact">
+      <ContactForm country={lang === 'en' ? 'usa' : 'pty'} />
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© {new Date().getFullYear()} PROOQ S.A.</span>
+      <a href={t.brand.href}>{t.brand.label}</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Recuerda el idioma elegido a mano, para que / no vuelva a redirigir.
+  document.querySelector<HTMLAnchorElement>('a[data-lang]')?.addEventListener('click', (ev) => {
+    try {
+      localStorage.setItem('prooq-lang', (ev.currentTarget as HTMLElement).dataset.lang ?? 'es');
+    } catch {
+      // Sin almacenamiento (modo privado): el enlace funciona igual.
+    }
+  });
+
+  // Marca el país según la zona horaria del equipo. No pide ubicación ni consulta servicios.
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
+  const near = [
+    ['pty', /^America\/Panama$/],
+    ['ven', /^America\/Caracas$/],
+    ['esp', /^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta)$/],
+    [
+      'usa',
+      /^(America\/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Indiana\/.+|Indianapolis|Kentucky\/.+|North_Dakota\/.+)|Pacific\/Honolulu)$/,
+    ],
+  ].find(([, re]) => (re as RegExp).test(zone))?.[0];
+  const card = near && document.querySelector<HTMLElement>(`.country[data-code="${near}"]`);
+  if (card) {
+    card.classList.add('is-near');
+    card.querySelector<HTMLElement>('.near')!.hidden = false;
+  }
+</script>
+
+<style>
+  .home {
+    --navy: #0a2540;
+    --blue: #1e5bb8;
+    --sky: #5b9bff;
+    --soft: #b9c5d8;
+    line-height: 1.6;
+    background: #060d1c;
+  }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-inline: 1.5rem;
+  }
+
+  section {
+    padding-block: 4.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul {
+    margin: 0;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    line-height: 1.2;
+  }
+
+  .sub {
+    max-width: 60ch;
+    margin: 0.6rem 0 1.75rem;
+    color: var(--soft);
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.9rem;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .jump:hover,
+  footer a:hover {
+    color: var(--sky);
+  }
+
+  .lang {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #41506b;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .lang:hover {
+    border-color: var(--sky);
+  }
+
+  .hero {
+    padding-block: 2rem 3.5rem;
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 2.5rem;
+    align-items: end;
+    margin-bottom: 2rem;
+  }
+
+  h1 {
+    max-width: 17ch;
+    font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+    line-height: 1.1;
+  }
+
+  .intro p {
+    color: var(--soft);
+    font-size: 1.06rem;
+  }
+
+  .pick {
+    margin-bottom: 0.85rem;
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  .countries,
+  .sites {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .country {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: var(--navy);
+    transition: border-color 0.15s;
+  }
+
+  .country:hover,
+  .country:focus-visible,
+  .country.is-near {
+    border-color: var(--sky);
+  }
+
+  .country img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+  }
+
+  .label {
+    display: grid;
+    padding: 0.85rem 1rem 1rem;
+    font-size: 0.9rem;
+    color: var(--soft);
+  }
+
+  .label strong {
+    font-size: 1.1rem;
+    color: #fff;
+  }
+
+  .near {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--navy);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .light {
+    background: #fff;
+    color: var(--navy);
+  }
+
+  .light .sub,
+  .services p {
+    color: #4b5b73;
+  }
+
+  .services {
+    padding: 0;
+    list-style: none;
+  }
+
+  .services li {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 24.5rem;
+    gap: 1.75rem;
+    align-items: center;
+    padding-block: 1.1rem;
+    border-top: 1px solid #d6dee9;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  .where {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .where a {
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #b9c7db;
+    border-radius: 8px;
+    color: var(--blue);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .where a:hover,
+  .where a:focus-visible {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+  }
+
+  .light :focus-visible {
+    outline-color: var(--blue);
+  }
+
+  .sites a {
+    display: grid;
+    align-content: start;
+    font-size: 0.9rem;
+    color: var(--soft);
+  }
+
+  .sites img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 0.7rem;
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .sites strong {
+    font-size: 1rem;
+    color: #fff;
+  }
+
+  .sites a:hover strong {
+    color: var(--sky);
+  }
+
+  .more {
+    display: inline-block;
+    margin-top: 1.75rem;
+    color: var(--sky);
+    font-weight: 600;
+  }
+
+  .more:hover {
+    text-decoration: underline;
+  }
+
+  /* El formulario es el mismo de los países; aquí toma los colores de la portada. */
+  .contact {
+    padding: 0 1.5rem 4.5rem;
+  }
+
+  .contact :global(.section) {
+    padding: 0;
+    scroll-margin-top: 2rem;
+  }
+
+  .contact :global(.cf-card) {
+    max-width: 1152px;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    border: 0;
+    border-radius: 14px;
+    background: var(--navy);
+    box-shadow: none;
+  }
+
+  .contact :global(.section-title) {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .contact :global(.cf-boton) {
+    border-radius: 8px;
+    background: var(--blue);
+    box-shadow: none;
+  }
+
+  .contact :global(.cf-boton:hover) {
+    background: #2a6bd0;
+    box-shadow: none;
+    transform: none;
+  }
+
+  footer {
+    border-top: 1px solid #1d2b44;
+    color: var(--soft);
+    font-size: 0.9rem;
+  }
+
+  footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.6rem;
+  }
+
+  @media (max-width: 1000px) {
+    .services li {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+
+    .where {
+      margin-top: 0.4rem;
+    }
+  }
+
+  @media (max-width: 820px) {
+    section {
+      padding-block: 3.25rem;
+    }
+
+    .jump {
+      display: none;
+    }
+
+    .hero {
+      padding-block: 0.75rem 2.5rem;
+    }
+
+    .intro {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .intro p {
+      font-size: 1rem;
+    }
+
+    .countries,
+    .sites {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .country img {
+      height: 84px;
+    }
+
+    .label {
+      padding: 0.6rem 0.75rem 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .label strong {
+      font-size: 1rem;
+    }
+
+    .near {
+      top: 0.4rem;
+      left: 0.4rem;
+      font-size: 0.7rem;
+    }
+  }
+</style>

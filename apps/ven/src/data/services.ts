@@ -3,6 +3,8 @@
  * /servicios (catálogo completo) y la home (vista previa con enlace al catálogo).
  */
 export interface DigitalService {
+  /** Ancla en la página de servicios. La portada global enlaza a ella. */
+  id?: string;
   icon: string;
   title: string;
   description: string;
@@ -13,6 +15,7 @@ export interface DigitalService {
 export const SERVICES: readonly DigitalService[] = [
   {
     icon: '🌐',
+    id: 'web',
     title: 'Desarrollo Web',
     description: 'Soluciones web profesionales para empresas y negocios.',
     features: ['Landing pages', 'Sitios corporativos', 'E-commerce', 'Aplicaciones web'],
@@ -30,6 +33,7 @@ export const SERVICES: readonly DigitalService[] = [
   },
   {
     icon: '📡',
+    id: 'redes',
     title: 'Redes y Conectividad',
     description: 'Optimización y configuración de redes empresariales y residenciales.',
     features: [
@@ -53,6 +57,7 @@ export const SERVICES: readonly DigitalService[] = [
   },
   {
     icon: '🖥️',
+    id: 'soporte',
     title: 'Servicios Remotos y Asistencia Técnica',
     description: 'Soporte y soluciones rápidas sin visita presencial.',
     features: [
@@ -97,6 +102,7 @@ export const SERVICES: readonly DigitalService[] = [
   },
   {
     icon: '🤖',
+    id: 'automatizacion',
     title: 'Agentes Inteligentes con n8n',
     description: 'Automatización avanzada y agentes inteligentes para empresas.',
     features: ['Workflows N8N', 'Chatbots IA', 'Integraciones API', 'Procesos automatizados'],
