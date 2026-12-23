@@ -28,28 +28,28 @@ const DEFAULT_NAV_BY_COUNTRY: Record<Country, readonly NavItem[]> = {
     { label: 'Clientes', href: `${BASE}clientes` },
     { label: 'Blog', href: `${BASE}blog` },
     { label: 'Empleo', href: `${BASE}trabaja-con-nosotros` },
-    { label: 'Contacto', href: `${BASE}#contact`, cta: true },
+    { label: 'Contacto', href: `${BASE}#contacto`, cta: true },
   ],
   usa: [
     { label: 'Services', href: `${BASE}services` },
     { label: 'Clients', href: `${BASE}clients` },
     { label: 'Blog', href: `${BASE}blog` },
     { label: 'Careers', href: `${BASE}careers` },
-    { label: 'Contact', href: `${BASE}#contact`, cta: true },
+    { label: 'Contact', href: `${BASE}#contacto`, cta: true },
   ],
   esp: [
     { label: 'Servicios', href: `${BASE}servicios` },
     { label: 'Clientes', href: `${BASE}clientes` },
     { label: 'Blog', href: `${BASE}blog` },
     { label: 'Empleo', href: `${BASE}trabaja-con-nosotros` },
-    { label: 'Contacto', href: `${BASE}#contact`, cta: true },
+    { label: 'Contacto', href: `${BASE}#contacto`, cta: true },
   ],
   ven: [
     { label: 'Servicios', href: `${BASE}servicios` },
     { label: 'Clientes', href: `${BASE}clientes` },
     { label: 'Blog', href: `${BASE}blog` },
     { label: 'Empleo', href: `${BASE}trabaja-con-nosotros` },
-    { label: 'Contacto', href: `${BASE}#contact`, cta: true },
+    { label: 'Contacto', href: `${BASE}#contacto`, cta: true },
   ],
 };
 
@@ -59,6 +59,10 @@ const {
   logoAlt = 'PROOQ',
   navItems = country ? DEFAULT_NAV_BY_COUNTRY[country] : [],
 } = Astro.props;
+const t =
+  country === 'usa'
+    ? { menu: 'Menu', open: 'Open menu', main: 'Main menu' }
+    : { menu: 'Menú', open: 'Abrir menú', main: 'Menú principal' };
 ---
 
 <header class="site-header" data-country={country}>
@@ -73,18 +77,18 @@ const {
     <button
       class="menu-toggle"
       type="button"
-      aria-label="Abrir menú"
+      aria-label={t.open}
       aria-controls="primary-navigation"
       aria-expanded="false"
     >
       <span class="menu-icon" aria-hidden="true"></span>
-      Menú
+      {t.menu}
     </button>
 
     <nav
       class="main-nav"
       id="primary-navigation"
-      aria-label="Menú principal"
+      aria-label={t.main}
       data-open="false"
     >
       {navItems.map((item) => (

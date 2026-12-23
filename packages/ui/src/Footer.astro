@@ -86,6 +86,22 @@ const FOOTER_LINKS_BY_COUNTRY: Record<Country, { label: string; href: string }[]
     { label: 'Recursos de marca', href: '/recursos-de-marca/' },
   ],
 };
+const t =
+  country === 'usa'
+    ? {
+        contact: 'Contact',
+        phone: 'Phone',
+        address: 'Address',
+        rights: 'All rights reserved.',
+        more: 'More links',
+      }
+    : {
+        contact: 'Contacto',
+        phone: 'Teléfono',
+        address: 'Dirección',
+        rights: 'Todos los derechos reservados.',
+        more: 'Más enlaces',
+      };
 const footerLinks = country ? FOOTER_LINKS_BY_COUNTRY[country] : [];
 
 const tel = contact.phone?.replace(/[^\d+]/g, '');
@@ -102,7 +118,7 @@ const whats = contact.whatsapp?.replace(/[^\d]/g, '');
   </section>
 
   <section id="contact" class="contact-section">
-    <h2 class="contact-title">Contacto</h2>
+    <h2 class="contact-title">{t.contact}</h2>
     <ul class="contact-list">
       {contact.email && (
         <li>
@@ -112,7 +128,7 @@ const whats = contact.whatsapp?.replace(/[^\d]/g, '');
       )}
       {contact.phone && tel && (
         <li>
-          <span class="contact-label">Teléfono</span>
+          <span class="contact-label">{t.phone}</span>
           <a href={`tel:${tel}`}>{contact.phone}</a>
         </li>
       )}
@@ -126,7 +142,7 @@ const whats = contact.whatsapp?.replace(/[^\d]/g, '');
       )}
       {contact.address && (
         <li>
-          <span class="contact-label">Dirección</span>
+          <span class="contact-label">{t.address}</span>
           <span>{contact.address}</span>
         </li>
       )}
@@ -134,13 +150,13 @@ const whats = contact.whatsapp?.replace(/[^\d]/g, '');
   </section>
 
   {footerLinks.length > 0 && (
-    <nav class="footer-links" aria-label={country === 'usa' ? 'More links' : 'Más enlaces'}>
+    <nav class="footer-links" aria-label={t.more}>
       {footerLinks.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
   )}
 
   <div class="copyright">
-    &copy; {copyrightYear} <strong>{copyrightName}</strong> — Todos los derechos reservados.
+    &copy; {copyrightYear} <strong>{copyrightName}</strong> — {t.rights}
     {legal && (legal.taxId || legal.note) && (
       <p class="legal">
         {legal.taxId && <span>{[legal.taxLabel, legal.taxId].filter(Boolean).join(' ')}</span>}

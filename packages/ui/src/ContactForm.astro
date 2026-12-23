@@ -3,6 +3,7 @@
  * Formulario de contacto de prooq.com: publica en HubPro (lead.php), que crea el lead
  * y avisa a ventas. Sin backend propio: fetch "simple" (form-urlencoded) desde el navegador;
  * HubPro valida el origen, el honeypot y el tiempo de llenado. Si falla, se ofrece WhatsApp.
+ * Con el slot `aside`, lo que reciba (la ubicación) va al lado del formulario.
  * Ver infra/arquitectura/12-propuesta-reorganizacion.md (C1).
  */
 import type { Country } from '@prooq/config/tailwind.preset';
@@ -15,6 +16,7 @@ export interface Props {
 const { country = 'pty', askCountry = false } = Astro.props;
 const endpoint = import.meta.env.PUBLIC_LEADS_URL || 'https://hubpro.prooq.com/lead.php';
 const en = country === 'usa';
+const hasAside = Astro.slots.has('aside');
 const t = en
   ? {
       title: 'Tell us what you need',
@@ -78,7 +80,8 @@ const t = en
     };
 ---
 <section id="contacto" class="section section-contact-form">
-  <div class="section-container">
+  <div class:list={['section-container', { 'cf-split': hasAside }]}>
+    {hasAside && <div class="cf-aside fade-in"><slot name="aside" /></div>}
     <div class="cf-card fade-in">
       <h2 class="section-title">{t.title}</h2>
       <p class="cf-sub">{t.sub}</p>
@@ -112,6 +115,18 @@ const t = en
 </section>
 
 <style>
+  .section-contact-form { scroll-margin-top: 3.5rem; }
+  .cf-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 3.5rem;
+    align-items: center;
+  }
+  .cf-split .cf-card { width: 100%; }
+  .cf-aside { color: var(--color-text-secondary); line-height: 1.7; }
+  @media (max-width: 900px) {
+    .cf-split { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  }
   .cf-card {
     max-width: 760px;
     margin: 0 auto;

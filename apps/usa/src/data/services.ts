@@ -1,3 +1,5 @@
+import type { IconName } from '@prooq/ui';
+
 /**
  * Catálogo de servicios de esta sucursal. Fuente única: lo usan la página
  * /services (catálogo completo) y la home (vista previa con enlace al catálogo).
@@ -5,7 +7,7 @@
 export interface DigitalService {
   /** Ancla en la página de servicios. La portada global enlaza a ella. */
   id?: string;
-  icon: string;
+  icon: IconName;
   title: string;
   description: string;
   features: readonly string[];
@@ -16,7 +18,7 @@ export interface DigitalService {
 
 export const SERVICES: readonly DigitalService[] = [
   {
-    icon: '📊',
+    icon: 'chart',
     id: 'suitehub',
     title: 'SuiteHub',
     description: 'Business management software that grows with your company.',
@@ -31,7 +33,7 @@ export const SERVICES: readonly DigitalService[] = [
     highlight: true,
   },
   {
-    icon: '📹',
+    icon: 'camera',
     id: 'security',
     title: 'Electronic Security',
     description: 'Advanced solutions to protect your home and business.',
@@ -43,7 +45,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '🔌',
+    icon: 'network',
     id: 'networks',
     title: 'Wired Networks',
     description: 'Installation and maintenance of high-quality structured cabling and networks.',
@@ -55,7 +57,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '💻',
+    icon: 'window',
     id: 'web',
     title: 'Web Development',
     description: 'Professional websites and web applications for businesses.',
@@ -69,13 +71,13 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '🧑‍💻',
+    icon: 'code',
     title: 'Administrative Systems',
     description: 'Custom software to optimize your business management.',
     features: ['ERP integration', 'Custom dashboards', 'Workflow automation', 'Data analytics'],
   },
   {
-    icon: '🛠️',
+    icon: 'wrench',
     id: 'support',
     title: 'Technical Support',
     description: 'Specialized technical support for all our services.',
@@ -87,7 +89,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '🤖',
+    icon: 'bot',
     id: 'automation',
     title: 'Automation & Smart Control',
     description: 'Solutions to automate processes, buildings, and security systems.',
@@ -95,14 +97,14 @@ export const SERVICES: readonly DigitalService[] = [
     highlight: true,
   },
   {
-    icon: '🔒',
+    icon: 'lock',
     title: 'Cybersecurity & Data Protection',
     description:
       'Protect your information with access control, encryption, and continuous monitoring.',
     features: ['Threat detection', 'Encryption at rest', 'Access policies', 'Compliance audits'],
   },
   {
-    icon: '🌐',
+    icon: 'server',
     title: 'Network & Server Infrastructure',
     description: 'Design and management of local, remote, and cloud networks.',
     features: [
@@ -113,13 +115,13 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '💡',
+    icon: 'bulb',
     title: 'Technology Consulting',
     description: 'We advise companies on efficient technology adoption.',
     features: ['Digital transformation', 'Tech stack audits', 'Vendor selection', 'Roadmaps'],
   },
   {
-    icon: '🛠️',
+    icon: 'layers',
     title: 'Comprehensive Projects',
     description: 'End-to-end implementations from design to deployment.',
     features: [

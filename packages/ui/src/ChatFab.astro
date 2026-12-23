@@ -1,5 +1,6 @@
 ---
 import type { Country } from '@prooq/config/tailwind.preset';
+import Icon from './Icon.astro';
 
 export interface Props {
   country?: Country;
@@ -16,7 +17,7 @@ const {
   welcomeMessage = '¡Hola! ¿En qué puedo ayudarte?',
   placeholderText = 'Escribe tu mensaje...',
   assistantName = 'Asistente Virtual',
-  buttonText = '💬 Chatea con nosotros 24/7',
+  buttonText = 'Chatea con nosotros 24/7',
   fallbackEmail = 'info@prooq.com',
   fallbackPhone = '+507 6208-2617',
 } = Astro.props;
@@ -30,7 +31,8 @@ const {
   aria-controls="cf-modal"
   aria-expanded="false"
 >
-  {buttonText}
+  <Icon name="chat" />
+  <span class="cf-fab-text">{buttonText}</span>
 </button>
 
 <div id="cf-backdrop" class="cf-backdrop" aria-hidden="true"></div>
@@ -316,18 +318,19 @@ const {
   }
 
   @media (max-width: 768px) {
+    /* Redondo y sin texto: el botón ancho tapaba el contenido. */
     .cf-fab {
-      min-width: 180px;
-      font-size: 0.8125rem;
+      min-width: 0;
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      font-size: 1.5rem;
       bottom: 0.9375rem;
       right: 0.9375rem;
     }
-  }
 
-  @media (max-width: 480px) {
-    .cf-fab {
-      min-width: 160px;
-      font-size: 0.75rem;
+    .cf-fab-text {
+      display: none;
     }
   }
 </style>

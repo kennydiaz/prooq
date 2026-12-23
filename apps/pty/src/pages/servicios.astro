@@ -1,7 +1,9 @@
 ---
-import { NeonPriceSticker } from '@prooq/ui';
+import { Icon } from '@prooq/ui';
 import { SERVICES } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <BaseLayout
@@ -19,14 +21,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="services-grid">
         {SERVICES.map((s) => (
           <article id={s.id} class={`service-card fade-in${s.highlight ? ' service-card-featured' : ''}`}>
-            <div class="service-icon" aria-hidden="true">{s.icon}</div>
+            <div class="service-icon" aria-hidden="true"><Icon name={s.icon} /></div>
             <h3>{s.title}</h3>
             <p>{s.description}</p>
             <ul>
               {s.features.map((f) => <li>{f}</li>)}
             </ul>
             <div class="service-cta">
-              <NeonPriceSticker label="Cotización" price="Gratis" />
+              <a href={`${BASE}#contacto`} class="cta-secondary">Cotizar gratis</a>
             </div>
           </article>
         ))}
@@ -38,7 +40,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           Hacemos proyectos a medida. Si necesitas algo fuera del catálogo, contáctanos y armamos
           la solución contigo.
         </p>
-        <a href="#contact" class="cta-secondary">Conversemos</a>
+        <a href={`${BASE}#contacto`} class="cta-secondary">Conversemos</a>
       </aside>
     </div>
   </section>
@@ -46,7 +48,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
   .servicios-page {
-    padding-top: 8rem;
+    padding-top: 10rem;
   }
 
   .service-card {
@@ -85,7 +87,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .services-note h2 {
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     color: var(--color-text);
     font-size: 1.5rem;
     margin: 0 0 0.5rem;

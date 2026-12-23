@@ -1,7 +1,7 @@
 ---
 import { GROUP_EXPERIENCE_YEARS } from '@prooq/config/company';
 import { getTeam } from '@prooq/data-client/team';
-import { ContactForm, Hero, Nebula, WebPortfolio } from '@prooq/ui';
+import { ContactForm, Hero, Icon, Nebula, WebPortfolio } from '@prooq/ui';
 import { HOME_SERVICES } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -59,10 +59,10 @@ try {
 }
 
 const locationDetails = [
-  { icon: '📍', title: 'Sede Principal', text: 'Cádiz, Andalucía' },
-  { icon: '🌍', title: 'Cobertura', text: 'España y Europa' },
-  { icon: '⏰', title: 'Horario', text: 'Lun - Vie: 9:00 - 18:00' },
-];
+  { icon: 'pin', title: 'Sede Principal', text: 'Cádiz, Andalucía' },
+  { icon: 'globe', title: 'Cobertura', text: 'España y Europa' },
+  { icon: 'clock', title: 'Horario', text: 'Lun - Vie: 9:00 - 18:00' },
+] as const;
 ---
 
 <BaseLayout
@@ -77,18 +77,23 @@ const locationDetails = [
     highlight="agentes inteligentes"
     description="Transformamos tu negocio con soluciones tecnológicas avanzadas desde Cádiz para toda España."
     cta={{ label: 'Nuestros servicios', href: '#servicios' }}
-    secondaryCta={{ label: 'Contáctanos', href: '#contact' }}
-    tags={['💻 Desarrollo web', '🤖 Agentes inteligentes', '📱 Consultoría digital', '⚡ Automatización']}
+    secondaryCta={{ label: 'Contáctanos', href: '#contacto' }}
+    tags={[
+      { icon: 'window', label: 'Desarrollo web' },
+      { icon: 'bot', label: 'Agentes inteligentes' },
+      { icon: 'compass', label: 'Consultoría digital' },
+      { icon: 'zap', label: 'Automatización' },
+    ]}
   />
 
   <section id="servicios" class="section section-services">
     <div class="section-container">
       <h2 class="section-title fade-in">Nuestros Servicios</h2>
       <p class="section-subtitle fade-in">Soluciones tecnológicas integrales para empresas modernas</p>
-      <div class="services-grid">
+      <div class="services-grid services-compact">
         {HOME_SERVICES.map((s) => (
           <article class="service-card fade-in">
-            <div class="service-icon" aria-hidden="true">{s.icon}</div>
+            <div class="service-icon" aria-hidden="true"><Icon name={s.icon} /></div>
             <h3>{s.title}</h3>
             <p>{s.description}</p>
           </article>
@@ -162,35 +167,26 @@ const locationDetails = [
     </div>
   </section>
 
-  <section id="ubicacion" class="section section-location">
-    <div class="section-container">
-      <div class="location-grid">
-        <div class="fade-in">
-          <h2 class="section-title">Ubicados en Cádiz</h2>
-          <p>
-            Desde el corazón de Andalucía, servimos a empresas de toda España con
-            soluciones tecnológicas de vanguardia.
-          </p>
-          <div class="location-details">
-            {locationDetails.map((d) => (
-              <div class="location-detail">
-                <span class="detail-icon" aria-hidden="true">{d.icon}</span>
-                <div>
-                  <h4>{d.title}</h4>
-                  <p>{d.text}</p>
-                </div>
-              </div>
-            ))}
+  <ContactForm country="esp">
+    <div slot="aside" id="ubicacion">
+      <h2 class="section-title">Ubicados en Cádiz</h2>
+      <p>
+        Desde el corazón de Andalucía, servimos a empresas de toda España con
+        soluciones tecnológicas de vanguardia.
+      </p>
+      <div class="location-details">
+        {locationDetails.map((d) => (
+          <div class="location-detail">
+            <span class="detail-icon" aria-hidden="true"><Icon name={d.icon} /></span>
+            <div>
+              <h4>{d.title}</h4>
+              <p>{d.text}</p>
+            </div>
           </div>
-        </div>
-        <div class="location-image fade-in">
-          <img src={`${BASE}images/esp.jpg`} alt="Cádiz, España" loading="lazy" />
-        </div>
+        ))}
       </div>
     </div>
-  </section>
-
-  <ContactForm country="esp" />
+  </ContactForm>
 </BaseLayout>
 
 <script>

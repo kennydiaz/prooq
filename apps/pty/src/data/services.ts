@@ -1,3 +1,5 @@
+import type { IconName } from '@prooq/ui';
+
 /**
  * Catálogo de servicios de esta sucursal. Fuente única: lo usan la página
  * /servicios (catálogo completo) y la home (vista previa con enlace al catálogo).
@@ -5,7 +7,7 @@
 export interface DigitalService {
   /** Ancla en la página de servicios. La portada global enlaza a ella. */
   id?: string;
-  icon: string;
+  icon: IconName;
   title: string;
   description: string;
   features: readonly string[];
@@ -14,7 +16,7 @@ export interface DigitalService {
 
 export const SERVICES: readonly DigitalService[] = [
   {
-    icon: '🌐',
+    icon: 'window',
     id: 'web',
     title: 'Desarrollo Web',
     description: 'Soluciones web profesionales para empresas y negocios.',
@@ -28,7 +30,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '💻',
+    icon: 'monitor',
     title: 'Instalación y Activación de Software',
     description: 'Instalación profesional de software y paquetes empresariales.',
     features: [
@@ -40,7 +42,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '🔌',
+    icon: 'network',
     id: 'redes',
     title: 'Redes Cableadas y WiFi',
     description: 'Instalación y configuración de redes empresariales.',
@@ -52,7 +54,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '📹',
+    icon: 'camera',
     id: 'seguridad',
     title: 'Seguridad Electrónica',
     description: 'Videovigilancia y control de acceso profesional.',
@@ -64,7 +66,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '🛠️',
+    icon: 'wrench',
     id: 'soporte',
     title: 'Asistencia Técnica',
     description: 'Soporte especializado y mantenimiento preventivo.',
@@ -76,7 +78,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '🤖',
+    icon: 'bot',
     id: 'automatizacion',
     title: 'Automatización e IA',
     description: 'Automatización de procesos y agentes inteligentes con n8n.',
@@ -89,7 +91,7 @@ export const SERVICES: readonly DigitalService[] = [
     highlight: true,
   },
   {
-    icon: '🔒',
+    icon: 'lock',
     title: 'Ciberseguridad',
     description: 'Protección de datos y auditoría de sistemas.',
     features: [
@@ -100,7 +102,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '💡',
+    icon: 'bulb',
     title: 'Consultoría Tecnológica',
     description: 'Asesoría tecnológica y propuestas de mejora.',
     features: [
@@ -111,13 +113,13 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '🧑‍💻',
+    icon: 'code',
     title: 'Sistemas Administrativos',
     description: 'Software a medida para optimizar la gestión de tu empresa.',
     features: ['Integración ERP', 'Dashboards', 'Automatización de procesos', 'Analítica de datos'],
   },
   {
-    icon: '🛠️',
+    icon: 'sliders',
     title: 'Automatización y Control Inteligente',
     description: 'Soluciones para automatizar procesos, edificios y sistemas de seguridad.',
     features: [

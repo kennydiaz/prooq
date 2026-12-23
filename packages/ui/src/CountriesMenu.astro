@@ -1,5 +1,6 @@
 ---
 import type { Country } from '@prooq/config/tailwind.preset';
+import Icon from './Icon.astro';
 
 export interface Props {
   current?: Country;
@@ -20,17 +21,18 @@ const COUNTRIES: readonly CountryEntry[] = [
   { code: 'ven', flag: '🇻🇪', name: 'Venezuela', url: 'https://prooq.com/ven/' },
 ];
 
-const { current, label = '🌐 Países' } = Astro.props;
+const { current, label = 'Países' } = Astro.props;
 ---
 
 <div class="countries-menu" data-open="false" data-current={current}>
   <button
     class="countries-toggle"
     type="button"
-    aria-label="Seleccionar país"
+    aria-label={current === 'usa' ? 'Choose country' : 'Seleccionar país'}
     aria-expanded="false"
     aria-haspopup="menu"
   >
+    <Icon name="globe" />
     {label}
   </button>
 

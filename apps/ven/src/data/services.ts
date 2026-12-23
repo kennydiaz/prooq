@@ -1,3 +1,5 @@
+import type { IconName } from '@prooq/ui';
+
 /**
  * Catálogo de servicios de esta sucursal. Fuente única: lo usan la página
  * /servicios (catálogo completo) y la home (vista previa con enlace al catálogo).
@@ -5,7 +7,7 @@
 export interface DigitalService {
   /** Ancla en la página de servicios. La portada global enlaza a ella. */
   id?: string;
-  icon: string;
+  icon: IconName;
   title: string;
   description: string;
   features: readonly string[];
@@ -16,7 +18,7 @@ export interface DigitalService {
 
 export const SERVICES: readonly DigitalService[] = [
   {
-    icon: '📊',
+    icon: 'chart',
     id: 'suitehub',
     title: 'SuiteHub',
     description: 'Software de gestión para PYMEs que crece con tu negocio.',
@@ -31,14 +33,14 @@ export const SERVICES: readonly DigitalService[] = [
     highlight: true,
   },
   {
-    icon: '🌐',
+    icon: 'window',
     id: 'web',
     title: 'Desarrollo Web',
     description: 'Soluciones web profesionales para empresas y negocios.',
     features: ['Landing pages', 'Sitios corporativos', 'E-commerce', 'Aplicaciones web'],
   },
   {
-    icon: '💻',
+    icon: 'monitor',
     title: 'Instalación y Activación de Software',
     description: 'Instalación profesional de software y paquetes empresariales.',
     features: [
@@ -49,7 +51,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '📡',
+    icon: 'wifi',
     id: 'redes',
     title: 'Redes y Conectividad',
     description: 'Optimización y configuración de redes empresariales y residenciales.',
@@ -61,7 +63,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '📹',
+    icon: 'camera',
     id: 'seguridad',
     title: 'Seguridad Electrónica',
     description: 'Videovigilancia y control de acceso profesional.',
@@ -73,19 +75,19 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '🖨️',
+    icon: 'printer',
     title: 'Impresoras y Periféricos',
     description: 'Instalación y configuración de impresoras y periféricos de oficina.',
     features: ['Impresoras multifunción', 'Escáneres', 'POS y lectoras', 'Mantenimiento'],
   },
   {
-    icon: '🔒',
+    icon: 'lock',
     title: 'Seguridad Digital',
     description: 'Protección y optimización de sistemas y dispositivos.',
     features: ['Antivirus empresariales', 'Firewalls', 'Backups automáticos', 'Auditorías'],
   },
   {
-    icon: '🖥️',
+    icon: 'monitor',
     id: 'soporte',
     title: 'Servicios Remotos y Asistencia Técnica',
     description: 'Soporte y soluciones rápidas sin visita presencial.',
@@ -97,7 +99,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '☁️',
+    icon: 'cloud',
     title: 'Servicios en la Nube',
     description: 'Configuración y gestión de servicios cloud empresariales.',
     features: [
@@ -108,7 +110,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '⚡',
+    icon: 'zap',
     title: 'Optimización y Mantenimiento Digital',
     description: 'Mejora de rendimiento y mantenimiento profesional de sistemas.',
     features: [
@@ -119,7 +121,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '🛠️',
+    icon: 'sliders',
     title: 'Asesorías y Configuraciones Especiales',
     description: 'Soluciones personalizadas y configuración de dispositivos inteligentes.',
     features: [
@@ -130,7 +132,7 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
-    icon: '🤖',
+    icon: 'bot',
     id: 'automatizacion',
     title: 'Agentes Inteligentes con n8n',
     description: 'Automatización avanzada y agentes inteligentes para empresas.',

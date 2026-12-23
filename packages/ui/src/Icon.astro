@@ -1,0 +1,31 @@
+---
+/** Ícono de línea decorativo. Toma el color y el tamaño del texto que lo rodea. */
+import { ICONS, type IconName } from './data/icons';
+
+export interface Props {
+  name: IconName;
+}
+
+const { name } = Astro.props;
+---
+
+<svg
+  class="icon"
+  viewBox="0 0 24 24"
+  width="1em"
+  height="1em"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={ICONS[name]}
+/>
+
+<style>
+  .icon {
+    display: block;
+    flex: none;
+  }
+</style>

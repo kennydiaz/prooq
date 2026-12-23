@@ -6,7 +6,8 @@ import {
 } from '@prooq/config/company';
 import { SUITEHUB, SUITEHUB_FEATURED_VERTICALS } from '@prooq/config/suitehub';
 import { getTeam } from '@prooq/data-client/team';
-import { ChatFab, ContactForm, Hero, Starfield, WebPortfolio } from '@prooq/ui';
+import { ChatFab, ContactForm, Hero, Icon, Starfield, WebPortfolio } from '@prooq/ui';
+import teamPhoto from '../assets/equipo-van.webp';
 import HeroScreens from '../components/HeroScreens.astro';
 import clientsData from '../data/clients.json';
 import { HOME_SERVICES } from '../data/services';
@@ -85,10 +86,10 @@ try {
 }
 
 const locationDetails = [
-  { icon: '📍', title: 'Sede Principal', text: 'Ciudad de Panamá, Panamá' },
-  { icon: '🌎', title: 'Cobertura', text: 'Panamá y Centroamérica' },
-  { icon: '⏰', title: 'Horario', text: 'Lun - Vie: 8:00 - 17:00' },
-];
+  { icon: 'pin', title: 'Sede Principal', text: 'Ciudad de Panamá, Panamá' },
+  { icon: 'globe', title: 'Cobertura', text: 'Panamá y Centroamérica' },
+  { icon: 'clock', title: 'Horario', text: 'Lun - Vie: 8:00 - 17:00' },
+] as const;
 ---
 
 <BaseLayout
@@ -103,7 +104,7 @@ const locationDetails = [
     highlight="crecer"
     description="Cableado estructurado, seguridad electrónica, automatización y software para empresas en Panamá. Distribuidor principal de SuiteHub en el país."
     cta={{ label: 'Conoce SuiteHub', href: '#suitehub' }}
-    secondaryCta={{ label: 'Contáctanos', href: '#contact' }}
+    secondaryCta={{ label: 'Contáctanos', href: '#contacto' }}
   >
     <HeroScreens slot="visual" />
   </Hero>
@@ -112,7 +113,7 @@ const locationDetails = [
     <div class="section-container">
       <div class="suitehub-grid">
         <div class="suitehub-content fade-in">
-          <div class="suitehub-eyebrow">🏅 Distribuidor principal en Panamá</div>
+          <div class="suitehub-eyebrow">Distribuidor principal en Panamá</div>
           <h2 class="section-title">
             <a href={SUITEHUB.url} target="_blank" rel="noopener" class="brand-link">
               <img
@@ -161,7 +162,7 @@ const locationDetails = [
               rel="noopener noreferrer"
               class="suitehub-cta-secondary"
             >
-              💬 Hablar con ventas
+              <Icon name="chat" /> Hablar con ventas
             </a>
           </div>
         </div>
@@ -204,10 +205,10 @@ const locationDetails = [
       <p class="section-subtitle fade-in">
         Además de SuiteHub ofrecemos servicios de infraestructura, seguridad, automatización y consultoría para empresas en Panamá.
       </p>
-      <div class="services-grid">
+      <div class="services-grid services-compact">
         {HOME_SERVICES.map((s) => (
           <article class="service-card fade-in">
-            <div class="service-icon" aria-hidden="true">{s.icon}</div>
+            <div class="service-icon" aria-hidden="true"><Icon name={s.icon} /></div>
             <h3>{s.title}</h3>
             <p>{s.description}</p>
           </article>
@@ -223,7 +224,7 @@ const locationDetails = [
           rel="noopener noreferrer"
           class="suitehub-cta-secondary"
         >
-          💬 Cotizar servicios e infraestructura
+          <Icon name="chat" /> Cotizar servicios e infraestructura
         </a>
       </div>
     </div>
@@ -253,6 +254,15 @@ const locationDetails = [
               </div>
             ))}
           </div>
+        </div>
+        <div class="about-image fade-in">
+          <img
+            src={teamPhoto.src}
+            width={teamPhoto.width}
+            height={teamPhoto.height}
+            alt="Dos técnicos de PROOQ junto a la van rotulada de la empresa"
+            loading="lazy"
+          />
         </div>
       </div>
     </div>
@@ -314,32 +324,26 @@ const locationDetails = [
     </div>
   </section>
 
-  <section id="ubicacion" class="section section-location">
-    <div class="section-container">
-      <div class="location-grid">
-        <div class="fade-in">
-          <h2 class="section-title">Ubicados en Ciudad de Panamá</h2>
-          <p>
-            Sede principal del grupo PROOQ. Atendemos clientes en todo Panamá y la región
-            centroamericana con soluciones tecnológicas integrales.
-          </p>
-          <div class="location-details">
-            {locationDetails.map((d) => (
-              <div class="location-detail">
-                <span class="detail-icon" aria-hidden="true">{d.icon}</span>
-                <div>
-                  <h4>{d.title}</h4>
-                  <p>{d.text}</p>
-                </div>
-              </div>
-            ))}
+  <ContactForm country="pty">
+    <div slot="aside" id="ubicacion">
+      <h2 class="section-title">Ubicados en Ciudad de Panamá</h2>
+      <p>
+        Sede principal del grupo PROOQ. Atendemos clientes en todo Panamá y la región
+        centroamericana con soluciones tecnológicas integrales.
+      </p>
+      <div class="location-details">
+        {locationDetails.map((d) => (
+          <div class="location-detail">
+            <span class="detail-icon" aria-hidden="true"><Icon name={d.icon} /></span>
+            <div>
+              <h4>{d.title}</h4>
+              <p>{d.text}</p>
+            </div>
           </div>
-        </div>
+        ))}
       </div>
     </div>
-  </section>
-
-  <ContactForm country="pty" />
+  </ContactForm>
 
   <ChatFab country="pty" />
 </BaseLayout>
@@ -746,11 +750,6 @@ const locationDetails = [
   main .section-clients,
   main .section-portfolio {
     background: rgb(10 24 51 / 0.55);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-  }
-  main .section-location {
-    background: rgb(5 13 31 / 0.62);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
   }

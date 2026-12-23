@@ -1,3 +1,5 @@
+import type { IconName } from '@prooq/ui';
+
 /**
  * Catálogo de servicios de esta sucursal. Fuente única: lo usan la página
  * /servicios (catálogo completo) y la home (vista previa con enlace al catálogo).
@@ -5,7 +7,7 @@
 export interface DigitalService {
   /** Ancla en la página de servicios. La portada global enlaza a ella. */
   id?: string;
-  icon: string;
+  icon: IconName;
   title: string;
   description: string;
   features: readonly string[];
@@ -16,7 +18,7 @@ export interface DigitalService {
 
 export const SERVICES: readonly DigitalService[] = [
   {
-    icon: '💻',
+    icon: 'window',
     id: 'web',
     title: 'Desarrollo Web',
     description:
@@ -31,7 +33,7 @@ export const SERVICES: readonly DigitalService[] = [
     highlight: true,
   },
   {
-    icon: '🤖',
+    icon: 'bot',
     id: 'automatizacion',
     title: 'Agentes Inteligentes',
     description: 'Chatbots e IA conversacional para automatizar la atención al cliente 24/7.',
@@ -45,7 +47,7 @@ export const SERVICES: readonly DigitalService[] = [
     highlight: true,
   },
   {
-    icon: '📊',
+    icon: 'chart',
     id: 'suitehub',
     title: 'SuiteHub',
     description: 'Software de gestión para pymes que crece con tu negocio.',
@@ -60,7 +62,7 @@ export const SERVICES: readonly DigitalService[] = [
     highlight: true,
   },
   {
-    icon: '📱',
+    icon: 'compass',
     title: 'Consultoría Digital',
     description:
       'Asesoramiento especializado en transformación digital para empresas en Cádiz y Andalucía.',

@@ -1,7 +1,7 @@
 ---
 import { GROUP_EXPERIENCE_YEARS } from '@prooq/config/company';
 import { getTeam } from '@prooq/data-client/team';
-import { ConstellationNetwork, ContactForm, Hero, WebPortfolio } from '@prooq/ui';
+import { ConstellationNetwork, ContactForm, Hero, Icon, WebPortfolio } from '@prooq/ui';
 import { HOME_SERVICES } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -41,10 +41,10 @@ try {
 }
 
 const locationDetails = [
-  { icon: '📍', title: 'Main Office', text: '2512 N 72nd Ct, Elmwood Park, IL' },
-  { icon: '🌎', title: 'Coverage', text: 'United States & Caribbean' },
-  { icon: '⏰', title: 'Office Hours', text: 'Mon - Fri: 8:00 - 17:00 CT' },
-];
+  { icon: 'pin', title: 'Main Office', text: '2512 N 72nd Ct, Elmwood Park, IL' },
+  { icon: 'globe', title: 'Coverage', text: 'United States & Caribbean' },
+  { icon: 'clock', title: 'Office Hours', text: 'Mon - Fri: 8:00 - 17:00 CT' },
+] as const;
 ---
 
 <BaseLayout
@@ -59,18 +59,23 @@ const locationDetails = [
     highlight="forward"
     description="Specialists in structured cabling, electronic security, and business automation in the United States."
     cta={{ label: 'Discover our services', href: '#servicios' }}
-    secondaryCta={{ label: 'Contact us', href: '#contact' }}
-    tags={['📹 Electronic security', '🌐 Networks & servers', '🤖 Smart automation', '🔒 Cybersecurity']}
+    secondaryCta={{ label: 'Contact us', href: '#contacto' }}
+    tags={[
+      { icon: 'camera', label: 'Electronic security' },
+      { icon: 'server', label: 'Networks & servers' },
+      { icon: 'bot', label: 'Smart automation' },
+      { icon: 'lock', label: 'Cybersecurity' },
+    ]}
   />
 
   <section id="servicios" class="section section-services">
     <div class="section-container">
       <h2 class="section-title fade-in">Special Services</h2>
       <p class="section-subtitle fade-in">Comprehensive technology solutions for modern businesses</p>
-      <div class="services-grid">
+      <div class="services-grid services-compact">
         {HOME_SERVICES.map((s) => (
           <article class="service-card fade-in">
-            <div class="service-icon" aria-hidden="true">{s.icon}</div>
+            <div class="service-icon" aria-hidden="true"><Icon name={s.icon} /></div>
             <h3>{s.title}</h3>
             <p>{s.description}</p>
           </article>
@@ -96,14 +101,14 @@ const locationDetails = [
             We combine technical expertise with personalized service, helping organizations
             modernize their operations and stay secure in an increasingly connected world.
           </p>
-          <div class="stats">
-            {stats.map((s) => (
-              <div class="stat">
-                <span class="stat-value">{s.value}</span>
-                <span class="stat-label">{s.label}</span>
-              </div>
-            ))}
-          </div>
+        </div>
+        <div class="stats stats-side fade-in">
+          {stats.map((s) => (
+            <div class="stat">
+              <span class="stat-value">{s.value}</span>
+              <span class="stat-label">{s.label}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -135,32 +140,26 @@ const locationDetails = [
     </div>
   </section>
 
-  <section id="ubicacion" class="section section-location">
-    <div class="section-container">
-      <div class="location-grid">
-        <div class="fade-in">
-          <h2 class="section-title">Based in Elmwood Park, IL</h2>
-          <p>
-            From the Chicago metro area, we serve businesses across the United States with
-            cutting-edge technology solutions.
-          </p>
-          <div class="location-details">
-            {locationDetails.map((d) => (
-              <div class="location-detail">
-                <span class="detail-icon" aria-hidden="true">{d.icon}</span>
-                <div>
-                  <h4>{d.title}</h4>
-                  <p>{d.text}</p>
-                </div>
-              </div>
-            ))}
+  <ContactForm country="usa">
+    <div slot="aside" id="ubicacion">
+      <h2 class="section-title">Based in Elmwood Park, IL</h2>
+      <p>
+        From the Chicago metro area, we serve businesses across the United States with
+        cutting-edge technology solutions.
+      </p>
+      <div class="location-details">
+        {locationDetails.map((d) => (
+          <div class="location-detail">
+            <span class="detail-icon" aria-hidden="true"><Icon name={d.icon} /></span>
+            <div>
+              <h4>{d.title}</h4>
+              <p>{d.text}</p>
+            </div>
           </div>
-        </div>
+        ))}
       </div>
     </div>
-  </section>
-
-  <ContactForm country="usa" />
+  </ContactForm>
 </BaseLayout>
 
 <script>

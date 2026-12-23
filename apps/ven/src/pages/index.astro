@@ -1,7 +1,7 @@
 ---
 import { GROUP_EXPERIENCE_YEARS, GROUP_TRAJECTORY_SINCE } from '@prooq/config/company';
 import { getTeam } from '@prooq/data-client/team';
-import { ContactForm, Hero, MeteorShower, WebPortfolio } from '@prooq/ui';
+import { ContactForm, Hero, Icon, MeteorShower, WebPortfolio } from '@prooq/ui';
 import { HOME_SERVICES } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -41,10 +41,10 @@ try {
 }
 
 const locationDetails = [
-  { icon: '📍', title: 'Sede Principal', text: 'Puerto La Cruz, Venezuela' },
-  { icon: '🌎', title: 'Cobertura', text: 'Venezuela y Caribe' },
-  { icon: '⏰', title: 'Horario', text: 'Lun - Vie: 8:00 - 17:00' },
-];
+  { icon: 'pin', title: 'Sede Principal', text: 'Puerto La Cruz, Venezuela' },
+  { icon: 'globe', title: 'Cobertura', text: 'Venezuela y Caribe' },
+  { icon: 'clock', title: 'Horario', text: 'Lun - Vie: 8:00 - 17:00' },
+] as const;
 ---
 
 <BaseLayout
@@ -59,18 +59,23 @@ const locationDetails = [
     highlight="impulsa"
     description="Especialistas en cableado estructurado, seguridad electrónica y automatización empresarial en Venezuela."
     cta={{ label: 'Conoce nuestros servicios', href: '#servicios' }}
-    secondaryCta={{ label: 'Contáctanos', href: '#contact' }}
-    tags={['🌐 Desarrollo web', '📡 Redes y conectividad', '🔒 Seguridad digital', '🤖 Agentes IA']}
+    secondaryCta={{ label: 'Contáctanos', href: '#contacto' }}
+    tags={[
+      { icon: 'window', label: 'Desarrollo web' },
+      { icon: 'wifi', label: 'Redes y conectividad' },
+      { icon: 'lock', label: 'Seguridad digital' },
+      { icon: 'bot', label: 'Agentes IA' },
+    ]}
   />
 
   <section id="servicios" class="section section-services">
     <div class="section-container">
       <h2 class="section-title fade-in">Servicios Especiales</h2>
       <p class="section-subtitle fade-in">Soluciones tecnológicas integrales para empresas modernas</p>
-      <div class="services-grid">
+      <div class="services-grid services-compact">
         {HOME_SERVICES.map((s) => (
           <article class="service-card fade-in">
-            <div class="service-icon" aria-hidden="true">{s.icon}</div>
+            <div class="service-icon" aria-hidden="true"><Icon name={s.icon} /></div>
             <h3>{s.title}</h3>
             <p>{s.description}</p>
           </article>
@@ -97,14 +102,14 @@ const locationDetails = [
             Más de dos décadas acompañando a empresas venezolanas con servicios de redes,
             telecomunicaciones, ciberseguridad y consultoría técnica.
           </p>
-          <div class="stats">
-            {stats.map((s) => (
-              <div class="stat">
-                <span class="stat-value">{s.value}</span>
-                <span class="stat-label">{s.label}</span>
-              </div>
-            ))}
-          </div>
+        </div>
+        <div class="stats stats-side fade-in">
+          {stats.map((s) => (
+            <div class="stat">
+              <span class="stat-value">{s.value}</span>
+              <span class="stat-label">{s.label}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -136,32 +141,26 @@ const locationDetails = [
     </div>
   </section>
 
-  <section id="ubicacion" class="section section-location">
-    <div class="section-container">
-      <div class="location-grid">
-        <div class="fade-in">
-          <h2 class="section-title">Ubicados en Puerto La Cruz</h2>
-          <p>
-            Desde Puerto La Cruz, servimos a empresas en toda Venezuela con soluciones
-            tecnológicas de vanguardia y soporte técnico especializado.
-          </p>
-          <div class="location-details">
-            {locationDetails.map((d) => (
-              <div class="location-detail">
-                <span class="detail-icon" aria-hidden="true">{d.icon}</span>
-                <div>
-                  <h4>{d.title}</h4>
-                  <p>{d.text}</p>
-                </div>
-              </div>
-            ))}
+  <ContactForm country="ven">
+    <div slot="aside" id="ubicacion">
+      <h2 class="section-title">Ubicados en Puerto La Cruz</h2>
+      <p>
+        Desde Puerto La Cruz, servimos a empresas en toda Venezuela con soluciones
+        tecnológicas de vanguardia y soporte técnico especializado.
+      </p>
+      <div class="location-details">
+        {locationDetails.map((d) => (
+          <div class="location-detail">
+            <span class="detail-icon" aria-hidden="true"><Icon name={d.icon} /></span>
+            <div>
+              <h4>{d.title}</h4>
+              <p>{d.text}</p>
+            </div>
           </div>
-        </div>
+        ))}
       </div>
     </div>
-  </section>
-
-  <ContactForm country="ven" />
+  </ContactForm>
 </BaseLayout>
 
 <script>
