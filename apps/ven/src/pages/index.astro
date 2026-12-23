@@ -8,9 +8,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 const stats = [
+  { value: `${GROUP_TRAJECTORY_SINCE}`, label: 'Inicio de nuestra trayectoria' },
   { value: `${GROUP_EXPERIENCE_YEARS}+`, label: 'Años de experiencia' },
   { value: '500+', label: 'Clientes atendidos' },
-  { value: `${GROUP_TRAJECTORY_SINCE}`, label: 'Trayectoria desde' },
 ];
 
 // Equipo desde el CMS (build-time) con fallback hardcodeado si la API falla.
@@ -54,7 +54,8 @@ const locationDetails = [
   <MeteorShower />
 
   <Hero
-    eyebrow="Puerto La Cruz · Venezuela"
+    eyebrow={`Puerto La Cruz · Trayectoria desde ${GROUP_TRAJECTORY_SINCE}`}
+    since={GROUP_TRAJECTORY_SINCE}
     title="Tecnología que impulsa tu empresa"
     highlight="impulsa"
     description="Especialistas en cableado estructurado, seguridad electrónica y automatización empresarial en Venezuela."
@@ -91,7 +92,7 @@ const locationDetails = [
     <div class="section-container">
       <div class="about-grid">
         <div class="fade-in">
-          <h2 class="section-title">Sobre PROOQ en Venezuela</h2>
+          <h2 class="section-title">Una trayectoria que empezó en {GROUP_TRAJECTORY_SINCE}</h2>
           <p>
             La operación de PROOQ en Venezuela ofrece redes, seguridad digital, software y
             automatización a empresas de todo el país. Detrás hay una trayectoria que arranca

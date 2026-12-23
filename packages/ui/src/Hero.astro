@@ -34,9 +34,14 @@ export interface Props {
   secondaryCta?: HeroCta;
   /** Capacidades que flotan alrededor de la órbita (se usan hasta 4). */
   tags?: HeroTag[];
+  /**
+   * Año que se muestra dentro del hexágono de la órbita («Desde 1999»). La órbita es
+   * decorativa para los lectores de pantalla: el dato tiene que ir también en `eyebrow`.
+   */
+  since?: number;
 }
 
-const { eyebrow, title, highlight, description, cta, secondaryCta, tags = [] } = Astro.props;
+const { eyebrow, title, highlight, description, cta, secondaryCta, tags = [], since } = Astro.props;
 
 const at = highlight ? title.indexOf(highlight) : -1;
 const titleParts =
@@ -88,7 +93,7 @@ const hasVisual = Astro.slots.has('visual');
       <div class="orbit-ring ring-outer"><span class="orbit-node"></span><span class="orbit-node node-b"></span></div>
       <div class="orbit-ring ring-mid"><span class="orbit-node"></span></div>
       <div class="orbit-ring ring-inner"><span class="orbit-node node-b"></span></div>
-      <svg class="orbit-core" viewBox="0 0 120 120">
+      <svg class:list={['orbit-core', { 'has-since': since }]} viewBox="0 0 120 120">
         <defs>
           <linearGradient id="hero-core-stroke" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#00ffe7" />
@@ -107,15 +112,24 @@ const hasVisual = Astro.slots.has('visual');
           stroke-width="2.5"
           stroke-linejoin="round"
         />
-        <path
-          d="M60 32 L84 46 L84 74 L60 88 L36 74 L36 46 Z"
-          fill="none"
-          stroke="url(#hero-core-stroke)"
-          stroke-width="1.5"
-          stroke-linejoin="round"
-          opacity="0.7"
-        />
-        <circle cx="60" cy="60" r="5" fill="#00ffe7" />
+        {since ? (
+          <>
+            <text x="60" y="47" class="core-since-label">Desde</text>
+            <text x="60" y="73" class="core-since-year">{since}</text>
+          </>
+        ) : (
+          <>
+            <path
+              d="M60 32 L84 46 L84 74 L60 88 L36 74 L36 46 Z"
+              fill="none"
+              stroke="url(#hero-core-stroke)"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+              opacity="0.7"
+            />
+            <circle cx="60" cy="60" r="5" fill="#00ffe7" />
+          </>
+        )}
       </svg>
       {orbitTags.map((tag, i) => <span class={`orbit-tag tag-${i + 1}`}><Icon name={tag.icon} />{tag.label}</span>)}
     </div>
@@ -409,6 +423,31 @@ const hasVisual = Astro.slots.has('visual');
     animation: core-breathe 5s ease-in-out infinite;
   }
 
+  /* Con el año dentro, el hexágono crece hasta casi llenar el anillo interior. */
+  .orbit-core.has-since {
+    inset: 28%;
+    width: 44%;
+    height: 44%;
+  }
+
+  .core-since-label,
+  .core-since-year {
+    text-anchor: middle;
+    fill: var(--color-text);
+  }
+
+  .core-since-label {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .core-since-year {
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 700;
+  }
+
   @keyframes core-breathe {
     50% {
       transform: scale(1.06);
@@ -439,6 +478,10 @@ const hasVisual = Astro.slots.has('visual');
   .tag-2 { top: 30%; right: -8%; animation-delay: -1.5s; }
   .tag-3 { bottom: 20%; left: -10%; animation-delay: -3s; }
   .tag-4 { bottom: 4%; right: 2%; animation-delay: -4.5s; }
+
+  /* Separa las etiquetas del hexágono grande para que no tapen el año. */
+  .orbit-core.has-since ~ .tag-2 { top: 17%; }
+  .orbit-core.has-since ~ .tag-3 { bottom: 15%; }
 
   @keyframes tag-float {
     50% {
