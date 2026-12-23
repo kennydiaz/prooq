@@ -1,6 +1,7 @@
 ---
 import { type Client, getClients } from '@prooq/data-client/clients';
 import { WebPortfolio } from '@prooq/ui';
+import InnovaRecognition from '../components/InnovaRecognition.astro';
 import clientsFallback from '../data/clients.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -62,6 +63,8 @@ if (clients.length < 10) {
           </article>
         ))}
       </div>
+
+      <InnovaRecognition />
     </div>
   </section>
 </BaseLayout>
