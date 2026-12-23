@@ -1,0 +1,119 @@
+---
+/**
+ * Sitios web hechos por PROOQ para el hero de España, dentro de ventanas de navegador.
+ * Salen del portafolio compartido: si allá cambia una captura, aquí también.
+ */
+import { WEB_PORTFOLIO } from '@prooq/ui';
+
+export interface Props {
+  /** Página con el portafolio completo. */
+  moreHref: string;
+}
+
+const { moreHref } = Astro.props;
+
+const SHOWN = ['Aquí Cabemos', 'Dakamar', 'Fortune'];
+const sites = SHOWN.flatMap((client) => WEB_PORTFOLIO.filter((s) => s.client === client));
+---
+
+<figure class="sites-hero">
+  <div class="stage">
+    {sites.map((s) => (
+      <div class="window">
+        <div class="bar" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <span>{new URL(s.url).hostname}</span>
+        </div>
+        <img
+          src={s.image.src}
+          width={s.image.width}
+          height={s.image.height}
+          alt={`Sitio web de ${s.client}, hecho por PROOQ`}
+        />
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    Sitios web hechos por PROOQ. <a href={moreHref}>Ver el portafolio</a>
+  </figcaption>
+</figure>
+
+<style>
+  .sites-hero {
+    margin: 0;
+  }
+
+  .stage {
+    position: relative;
+    aspect-ratio: 1 / 0.86;
+  }
+
+  .window {
+    position: absolute;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 12px;
+    background: var(--color-surface-raised);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+  }
+
+  .window:nth-child(1) {
+    top: 0;
+    right: 0;
+    width: 68%;
+  }
+
+  .window:nth-child(2) {
+    top: 24%;
+    left: 0;
+    width: 70%;
+  }
+
+  .window:nth-child(3) {
+    right: 3%;
+    bottom: 0;
+    width: 46%;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0.45rem 0.7rem;
+    background: var(--color-surface);
+  }
+
+  .bar i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgb(148 163 184 / 0.4);
+  }
+
+  .bar span {
+    margin-left: 0.4rem;
+    color: var(--color-text-muted);
+    font-size: 0.68rem;
+    line-height: 1;
+  }
+
+  .window img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  figcaption {
+    margin-top: 1.25rem;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  figcaption a {
+    color: var(--color-accent-cyan);
+    font-weight: 500;
+  }
+</style>

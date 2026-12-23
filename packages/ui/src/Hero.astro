@@ -8,7 +8,7 @@ import Icon from './Icon.astro';
  * (el motivo de la marca) con las capacidades de la sucursal flotando alrededor.
  * Fondo transparente para que se vea el fondo animado de cada país. Sin JavaScript;
  * respeta prefers-reduced-motion.
- * Con el slot `visual`, la imagen que reciba reemplaza la órbita (hoy, Panamá).
+ * Con el slot `visual`, la imagen que reciba reemplaza la órbita (hoy, Panamá y España).
  */
 import type { IconName } from './data/icons';
 
@@ -162,7 +162,7 @@ const hasVisual = Astro.slots.has('visual');
   }
 
   .hero-inner.has-visual {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
   }
 
   .hero-image {

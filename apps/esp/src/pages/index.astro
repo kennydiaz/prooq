@@ -2,6 +2,7 @@
 import { GROUP_EXPERIENCE_YEARS } from '@prooq/config/company';
 import { getTeam } from '@prooq/data-client/team';
 import { ContactForm, Hero, Icon, Nebula, WebPortfolio } from '@prooq/ui';
+import HeroSites from '../components/HeroSites.astro';
 import { HOME_SERVICES } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -78,13 +79,9 @@ const locationDetails = [
     description="Transformamos tu negocio con soluciones tecnológicas avanzadas desde Cádiz para toda España."
     cta={{ label: 'Nuestros servicios', href: '#servicios' }}
     secondaryCta={{ label: 'Contáctanos', href: '#contacto' }}
-    tags={[
-      { icon: 'window', label: 'Desarrollo web' },
-      { icon: 'bot', label: 'Agentes inteligentes' },
-      { icon: 'compass', label: 'Consultoría digital' },
-      { icon: 'zap', label: 'Automatización' },
-    ]}
-  />
+  >
+    <HeroSites slot="visual" moreHref={`${BASE}clientes`} />
+  </Hero>
 
   <section id="servicios" class="section section-services">
     <div class="section-container">

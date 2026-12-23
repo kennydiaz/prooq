@@ -8,7 +8,7 @@
  * la página de clientes (moreHref), donde está la versión completa. Muestra
  * los primeros 12, que llenan filas de 6, 4, 3 o 2 sin dejar uno suelto.
  */
-import { WEB_PORTFOLIO } from './data/web-portfolio';
+import { WEB_PORTFOLIO, WEB_PORTFOLIO_US } from './data/web-portfolio';
 
 export interface Props {
   lang?: 'es' | 'en';
@@ -29,7 +29,7 @@ const COPY = {
   },
   en: {
     title: 'Web portfolio',
-    lead: 'Websites we design, build and maintain for our clients in Panama and the United States.',
+    lead: 'Websites we design, build and maintain for our clients in the United States and Panama.',
     alt: 'Screenshot of the website',
     visit: 'Visit website',
     more: 'See the full portfolio →',
@@ -37,7 +37,9 @@ const COPY = {
 } as const;
 
 const t = COPY[lang];
-const sites = compact ? WEB_PORTFOLIO.slice(0, 12) : WEB_PORTFOLIO;
+// El inglés es solo de USA: ahí van primero los clientes de Estados Unidos.
+const list = lang === 'en' ? WEB_PORTFOLIO_US : WEB_PORTFOLIO;
+const sites = compact ? list.slice(0, 12) : list;
 const host = (url: string): string => new URL(url).hostname.replace(/^www\./, '');
 ---
 

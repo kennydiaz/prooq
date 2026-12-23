@@ -4,6 +4,7 @@
  * images/portfolio-web, commit 7916a86). Si allá se rehace una captura,
  * se vuelve a copiar aquí con el mismo nombre.
  * Es la misma lista en las cuatro sucursales (decisión de Kenny, 2026-12-21).
+ * En USA van primero los de allá: US_FIRST (2026-12-23).
  */
 import type { ImageMetadata } from 'astro';
 import aquicabemos from '../assets/portfolio-web/aquicabemos.webp';
@@ -146,3 +147,21 @@ export const WEB_PORTFOLIO: readonly WebPortfolioSite[] = [
     },
   },
 ];
+
+/** Orden para USA. Makano Lake va al final para que no salga en la portada, que muestra 12. */
+const US_FIRST = [
+  'BGS Vision',
+  'BGS Electrician',
+  'E-Bop',
+  'Boots & Gloves',
+  'DAS TV Network',
+  'BGS Group',
+];
+const rank = (site: WebPortfolioSite): number => {
+  const at = US_FIRST.indexOf(site.client);
+  if (at >= 0) return at;
+  return US_FIRST.length + (site.client === 'Makano Lake' ? 1 : 0);
+};
+export const WEB_PORTFOLIO_US: readonly WebPortfolioSite[] = [...WEB_PORTFOLIO].sort(
+  (a, b) => rank(a) - rank(b),
+);
