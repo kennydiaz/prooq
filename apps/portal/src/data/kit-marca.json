@@ -1,0 +1,369 @@
+{
+  "zip": {
+    "file": "prooq-kit-de-marca.zip",
+    "bytes": 2953027
+  },
+  "groups": [
+    {
+      "id": "bordado",
+      "items": [
+        {
+          "id": "bordado-2-hilos-tela-clara",
+          "label": {
+            "es": "2 hilos, tela clara",
+            "en": "2 threads, light fabric"
+          },
+          "bg": "light",
+          "preview": "svg/prooq-bordado-2-hilos-tela-clara.svg",
+          "svg": {
+            "file": "svg/prooq-bordado-2-hilos-tela-clara.svg",
+            "bytes": 10300
+          },
+          "pdf": {
+            "file": "pdf/prooq-bordado-2-hilos-tela-clara.pdf",
+            "bytes": 4736
+          },
+          "png": {
+            "file": "png/prooq-bordado-2-hilos-tela-clara.png",
+            "bytes": 349215,
+            "px": "4240×2479"
+          }
+        },
+        {
+          "id": "bordado-2-hilos-tela-oscura",
+          "label": {
+            "es": "2 hilos, tela oscura",
+            "en": "2 threads, dark fabric"
+          },
+          "bg": "dark",
+          "preview": "svg/prooq-bordado-2-hilos-tela-oscura.svg",
+          "svg": {
+            "file": "svg/prooq-bordado-2-hilos-tela-oscura.svg",
+            "bytes": 10300
+          },
+          "pdf": {
+            "file": "pdf/prooq-bordado-2-hilos-tela-oscura.pdf",
+            "bytes": 4723
+          },
+          "png": {
+            "file": "png/prooq-bordado-2-hilos-tela-oscura.png",
+            "bytes": 252084,
+            "px": "4240×2479"
+          }
+        },
+        {
+          "id": "bordado-1-hilo-navy",
+          "label": {
+            "es": "1 hilo, navy",
+            "en": "1 thread, navy"
+          },
+          "bg": "light",
+          "preview": "svg/prooq-bordado-1-hilo-navy.svg",
+          "svg": {
+            "file": "svg/prooq-bordado-1-hilo-navy.svg",
+            "bytes": 10300
+          },
+          "pdf": {
+            "file": "pdf/prooq-bordado-1-hilo-navy.pdf",
+            "bytes": 4713
+          },
+          "png": {
+            "file": "png/prooq-bordado-1-hilo-navy.png",
+            "bytes": 352555,
+            "px": "4240×2479"
+          }
+        },
+        {
+          "id": "bordado-1-hilo-blanco",
+          "label": {
+            "es": "1 hilo, blanco",
+            "en": "1 thread, white"
+          },
+          "bg": "dark",
+          "preview": "svg/prooq-bordado-1-hilo-blanco.svg",
+          "svg": {
+            "file": "svg/prooq-bordado-1-hilo-blanco.svg",
+            "bytes": 10300
+          },
+          "pdf": {
+            "file": "pdf/prooq-bordado-1-hilo-blanco.pdf",
+            "bytes": 4705
+          },
+          "png": {
+            "file": "png/prooq-bordado-1-hilo-blanco.png",
+            "bytes": 222984,
+            "px": "4240×2479"
+          }
+        }
+      ]
+    },
+    {
+      "id": "logo",
+      "items": [
+        {
+          "id": "logo-color-fondo-claro",
+          "label": {
+            "es": "Color, para fondo claro",
+            "en": "Color, for light backgrounds"
+          },
+          "bg": "light",
+          "preview": "svg/prooq-logo-color-fondo-claro.svg",
+          "svg": {
+            "file": "svg/prooq-logo-color-fondo-claro.svg",
+            "bytes": 11912
+          },
+          "pdf": {
+            "file": "pdf/prooq-logo-color-fondo-claro.pdf",
+            "bytes": 5054
+          },
+          "png": {
+            "file": "png/prooq-logo-color-fondo-claro.png",
+            "bytes": 358893,
+            "px": "4240×2622"
+          }
+        },
+        {
+          "id": "logo-color-fondo-oscuro",
+          "label": {
+            "es": "Color, para fondo oscuro",
+            "en": "Color, for dark backgrounds"
+          },
+          "bg": "dark",
+          "preview": "svg/prooq-logo-color-fondo-oscuro.svg",
+          "svg": {
+            "file": "svg/prooq-logo-color-fondo-oscuro.svg",
+            "bytes": 11912
+          },
+          "pdf": {
+            "file": "pdf/prooq-logo-color-fondo-oscuro.pdf",
+            "bytes": 5044
+          },
+          "png": {
+            "file": "png/prooq-logo-color-fondo-oscuro.png",
+            "bytes": 262659,
+            "px": "4240×2622"
+          }
+        },
+        {
+          "id": "logo-negro",
+          "label": {
+            "es": "Una tinta, negro",
+            "en": "One ink, black"
+          },
+          "bg": "light",
+          "preview": "svg/prooq-logo-negro.svg",
+          "svg": {
+            "file": "svg/prooq-logo-negro.svg",
+            "bytes": 11912
+          },
+          "pdf": {
+            "file": "pdf/prooq-logo-negro.pdf",
+            "bytes": 4992
+          },
+          "png": {
+            "file": "png/prooq-logo-negro.png",
+            "bytes": 204992,
+            "px": "4240×2622"
+          }
+        },
+        {
+          "id": "logo-blanco",
+          "label": {
+            "es": "Una tinta, blanco",
+            "en": "One ink, white"
+          },
+          "bg": "dark",
+          "preview": "svg/prooq-logo-blanco.svg",
+          "svg": {
+            "file": "svg/prooq-logo-blanco.svg",
+            "bytes": 11912
+          },
+          "pdf": {
+            "file": "pdf/prooq-logo-blanco.pdf",
+            "bytes": 4993
+          },
+          "png": {
+            "file": "png/prooq-logo-blanco.png",
+            "bytes": 223849,
+            "px": "4240×2622"
+          }
+        }
+      ]
+    },
+    {
+      "id": "horizontal",
+      "items": [
+        {
+          "id": "horizontal-fondo-claro",
+          "label": {
+            "es": "Color, para fondo claro",
+            "en": "Color, for light backgrounds"
+          },
+          "bg": "light",
+          "preview": "svg/prooq-horizontal-fondo-claro.svg",
+          "svg": {
+            "file": "svg/prooq-horizontal-fondo-claro.svg",
+            "bytes": 12023
+          },
+          "pdf": {
+            "file": "pdf/prooq-horizontal-fondo-claro.pdf",
+            "bytes": 5027
+          },
+          "png": {
+            "file": "png/prooq-horizontal-fondo-claro.png",
+            "bytes": 168477,
+            "px": "4240×974"
+          }
+        },
+        {
+          "id": "horizontal-fondo-oscuro",
+          "label": {
+            "es": "Color, para fondo oscuro",
+            "en": "Color, for dark backgrounds"
+          },
+          "bg": "dark",
+          "preview": "svg/prooq-horizontal-fondo-oscuro.svg",
+          "svg": {
+            "file": "svg/prooq-horizontal-fondo-oscuro.svg",
+            "bytes": 12023
+          },
+          "pdf": {
+            "file": "pdf/prooq-horizontal-fondo-oscuro.pdf",
+            "bytes": 5015
+          },
+          "png": {
+            "file": "png/prooq-horizontal-fondo-oscuro.png",
+            "bytes": 121087,
+            "px": "4240×974"
+          }
+        }
+      ]
+    },
+    {
+      "id": "icono",
+      "items": [
+        {
+          "id": "icono-fondo-claro",
+          "label": {
+            "es": "Color, para fondo claro",
+            "en": "Color, for light backgrounds"
+          },
+          "bg": "light",
+          "preview": "svg/prooq-icono-fondo-claro.svg",
+          "svg": {
+            "file": "svg/prooq-icono-fondo-claro.svg",
+            "bytes": 821
+          },
+          "pdf": {
+            "file": "pdf/prooq-icono-fondo-claro.pdf",
+            "bytes": 1837
+          },
+          "png": {
+            "file": "png/prooq-icono-fondo-claro.png",
+            "bytes": 209854,
+            "px": "3180×2778"
+          }
+        },
+        {
+          "id": "icono-fondo-oscuro",
+          "label": {
+            "es": "Color, para fondo oscuro",
+            "en": "Color, for dark backgrounds"
+          },
+          "bg": "dark",
+          "preview": "svg/prooq-icono-fondo-oscuro.svg",
+          "svg": {
+            "file": "svg/prooq-icono-fondo-oscuro.svg",
+            "bytes": 821
+          },
+          "pdf": {
+            "file": "pdf/prooq-icono-fondo-oscuro.pdf",
+            "bytes": 1836
+          },
+          "png": {
+            "file": "png/prooq-icono-fondo-oscuro.png",
+            "bytes": 154392,
+            "px": "3180×2778"
+          }
+        },
+        {
+          "id": "icono-negro",
+          "label": {
+            "es": "Una tinta, negro",
+            "en": "One ink, black"
+          },
+          "bg": "light",
+          "preview": "svg/prooq-icono-negro.svg",
+          "svg": {
+            "file": "svg/prooq-icono-negro.svg",
+            "bytes": 821
+          },
+          "pdf": {
+            "file": "pdf/prooq-icono-negro.pdf",
+            "bytes": 1821
+          },
+          "png": {
+            "file": "png/prooq-icono-negro.png",
+            "bytes": 126323,
+            "px": "3180×2778"
+          }
+        },
+        {
+          "id": "icono-blanco",
+          "label": {
+            "es": "Una tinta, blanco",
+            "en": "One ink, white"
+          },
+          "bg": "dark",
+          "preview": "svg/prooq-icono-blanco.svg",
+          "svg": {
+            "file": "svg/prooq-icono-blanco.svg",
+            "bytes": 821
+          },
+          "pdf": {
+            "file": "pdf/prooq-icono-blanco.pdf",
+            "bytes": 1821
+          },
+          "png": {
+            "file": "png/prooq-icono-blanco.png",
+            "bytes": 137780,
+            "px": "3180×2778"
+          }
+        }
+      ]
+    },
+    {
+      "id": "digital",
+      "items": [
+        {
+          "id": "perfil-navy",
+          "label": {
+            "es": "Foto de perfil, navy",
+            "en": "Profile picture, navy"
+          },
+          "bg": "dark",
+          "preview": "png/prooq-perfil-navy.png",
+          "png": {
+            "file": "png/prooq-perfil-navy.png",
+            "bytes": 98011,
+            "px": "1000×1000"
+          }
+        },
+        {
+          "id": "perfil-blanco",
+          "label": {
+            "es": "Foto de perfil, blanca",
+            "en": "Profile picture, white"
+          },
+          "bg": "light",
+          "preview": "png/prooq-perfil-blanco.png",
+          "png": {
+            "file": "png/prooq-perfil-blanco.png",
+            "bytes": 96656,
+            "px": "1000×1000"
+          }
+        }
+      ]
+    }
+  ]
+}

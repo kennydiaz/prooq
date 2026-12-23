@@ -57,28 +57,33 @@ const {
   socialSubtitle = 'Mantente conectado y descubre las últimas novedades',
 } = Astro.props;
 
-// Links secundarios que salieron del menú principal. Solo páginas que existen en cada app.
+// Links secundarios que salieron del menú principal. Solo páginas que existen en cada app,
+// más los recursos de marca, que viven una sola vez en el portal.
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const FOOTER_LINKS_BY_COUNTRY: Record<Country, { label: string; href: string }[]> = {
   pty: [
     { label: 'Galería', href: `${BASE}gallery` },
     { label: 'Descargas', href: `${BASE}downloads` },
     { label: 'Trabaja con nosotros', href: `${BASE}trabaja-con-nosotros` },
+    { label: 'Recursos de marca', href: '/recursos-de-marca/' },
   ],
   usa: [
     { label: 'Gallery', href: `${BASE}gallery` },
     { label: 'Downloads', href: `${BASE}downloads` },
     { label: 'Careers', href: `${BASE}careers` },
+    { label: 'Brand assets', href: '/brand-assets/' },
   ],
   esp: [
     { label: 'Galería', href: `${BASE}gallery` },
     { label: 'Descargas', href: `${BASE}downloads` },
     { label: 'Trabaja con nosotros', href: `${BASE}trabaja-con-nosotros` },
+    { label: 'Recursos de marca', href: '/recursos-de-marca/' },
   ],
   ven: [
     { label: 'Galería', href: `${BASE}gallery` },
     { label: 'Descargas', href: `${BASE}downloads` },
     { label: 'Trabaja con nosotros', href: `${BASE}trabaja-con-nosotros` },
+    { label: 'Recursos de marca', href: '/recursos-de-marca/' },
   ],
 };
 const footerLinks = country ? FOOTER_LINKS_BY_COUNTRY[country] : [];

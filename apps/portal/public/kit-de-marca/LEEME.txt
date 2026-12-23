@@ -1,0 +1,30 @@
+PROOQ · Kit de marca / Brand kit
+=================================
+
+svg/  Vector original. Para bordado (ponchado), vinil, serigrafía y rotulación.
+pdf/  El mismo vector. Abre en Illustrator, CorelDRAW e Inkscape. Color en RGB.
+png/  Fondo transparente. Para impresión digital y material digital.
+Las letras ya son trazos: no hace falta instalar ninguna fuente.
+
+Colores (CMYK y Pantone aproximados: confirmar con guía física)
+---------------------------------------------------------------
+Navy         HEX #0A2540   RGB 10 37 64     CMYK 64 56 29 69   Pantone 282 C
+Azul PROOQ   HEX #1E5BB8   RGB 30 91 184    CMYK 95 53 0 2     Pantone 2935 C
+Azul prof.   HEX #0B1F73   RGB 11 31 115    CMYK 97 88 6 31    Pantone 2748 C
+Gris         HEX #6B7280   RGB 107 114 128  CMYK 50 36 23 20   Pantone 430 C
+Blanco       HEX #FFFFFF
+
+Reglas
+------
+- Para bordar usa los archivos "bordado": no llevan la línea gris, que es
+  demasiado fina para la aguja. Ancho mínimo sugerido: 8 cm. Más pequeño, el ícono.
+- Tela o fondo oscuro: versión "oscuro" o "blanco". Claro: "claro", "navy" o "negro".
+- No gires, estires, cambies de color ni pongas sombra o contorno al logo.
+- Deja alrededor un espacio libre igual al grosor de un hexágono, como mínimo.
+- Mándanos una muestra antes de producir.
+
+ENGLISH: use the "bordado" files for embroidery (min. width 8 cm / 3.15 in), do not
+alter the logo, and send us a sample before production. Pantone and CMYK values are
+approximate.
+
+info@prooq.com · https://prooq.com/recursos-de-marca/ · https://prooq.com/brand-assets/

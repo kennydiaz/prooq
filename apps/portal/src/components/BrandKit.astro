@@ -1,0 +1,423 @@
+---
+/**
+ * Recursos de marca para proveedores (bordado, imprenta, rotulación) y para uso
+ * digital. Los archivos y kit-marca.json los genera scripts/kit-marca.mjs desde el
+ * repo de marca; esta página solo los lista.
+ */
+import kit from '../data/kit-marca.json';
+
+export interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const DIR = '/kit-de-marca/';
+
+interface FileInfo {
+  file: string;
+  bytes: number;
+  px?: string;
+}
+interface Item {
+  id: string;
+  label: { es: string; en: string };
+  bg: string;
+  preview: string;
+  svg?: FileInfo;
+  pdf?: FileInfo;
+  png: FileInfo;
+}
+const groups = kit.groups as { id: string; items: Item[] }[];
+
+const size = (bytes: number): string =>
+  bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`;
+
+const COPY = {
+  es: {
+    home: 'Ir al inicio de PROOQ',
+    other: { label: 'English', href: '/brand-assets/' },
+    eyebrow: 'Para proveedores y aliados',
+    title: 'Recursos de marca',
+    lead: 'Los logos oficiales de PROOQ para bordar uniformes, imprimir en alta calidad o usar en material digital. Las letras ya son trazos: no hace falta instalar fuentes.',
+    all: 'Descargar todo',
+    formats: [
+      ['SVG', 'Vector. Para digitalizar el bordado (ponchado), cortar vinil, serigrafía y web.'],
+      ['PDF', 'El mismo vector. Abre en Illustrator, CorelDRAW e Inkscape. Para imprenta.'],
+      ['PNG', 'Fondo transparente. Para presentaciones, redes e impresión digital.'],
+    ],
+    groups: {
+      bordado: [
+        'Bordado',
+        'Para uniformes, gorras y parches. No lleva la línea gris del logo principal, que es demasiado fina para la aguja. Ancho mínimo sugerido: 8 cm.',
+      ],
+      logo: ['Logo principal', 'Para impresión, rotulación, serigrafía y documentos.'],
+      horizontal: ['Logo horizontal', 'Para encabezados, firmas y espacios de poca altura.'],
+      icono: [
+        'Ícono',
+        'Para mangas, laterales de gorra, sellos y espacios donde no cabe el nombre.',
+      ],
+      digital: [
+        'Redes sociales',
+        'Fotos de perfil cuadradas de 1000 px, listas para el recorte redondo.',
+      ],
+    } as Record<string, [string, string]>,
+    colors: 'Colores',
+    colorsNote:
+      'Los valores CMYK y Pantone son aproximados: confírmalos con una guía física e iguala hilos y tintas con ella antes de producir.',
+    names: ['Navy', 'Azul PROOQ', 'Azul profundo', 'Gris'],
+    rulesTitle: 'Reglas de uso',
+    rules: [
+      ['Mándanos una muestra', 'antes de bordar o imprimir toda la producción.'],
+      [
+        'Para bordar, usa los archivos de «Bordado»',
+        'y digitaliza desde el SVG o el PDF. El PNG es solo referencia.',
+      ],
+      [
+        'Tela o fondo oscuro:',
+        'versión para fondo oscuro o blanca. Claro: versión para fondo claro, navy o negra.',
+      ],
+      ['Menos de 8 cm de ancho:', 'borda solo el ícono.'],
+      ['No gires, estires ni cambies los colores', 'del logo, y no le pongas sombra ni contorno.'],
+      ['Deja espacio libre alrededor,', 'como mínimo del grosor de un hexágono.'],
+    ],
+    contact: '¿Necesitas otro formato o tienes una duda? Escríbenos a',
+    or: 'o por',
+    wa: 'Hola, tengo una consulta sobre el logo de PROOQ.',
+  },
+  en: {
+    home: 'Go to the PROOQ home page',
+    other: { label: 'Español', href: '/recursos-de-marca/' },
+    eyebrow: 'For vendors and partners',
+    title: 'Brand assets',
+    lead: 'The official PROOQ logos for embroidered uniforms, high-quality printing and digital use. All lettering is outlined, so there are no fonts to install.',
+    all: 'Download everything',
+    formats: [
+      ['SVG', 'Vector. For embroidery digitizing, vinyl cutting, screen printing and web.'],
+      ['PDF', 'The same vector. Opens in Illustrator, CorelDRAW and Inkscape. For print shops.'],
+      ['PNG', 'Transparent background. For presentations, social media and digital printing.'],
+    ],
+    groups: {
+      bordado: [
+        'Embroidery',
+        'For uniforms, caps and patches. It leaves out the gray line of the main logo, which is too thin to stitch. Suggested minimum width: 8 cm (3.15 in).',
+      ],
+      logo: ['Main logo', 'For print, signage, screen printing and documents.'],
+      horizontal: ['Horizontal logo', 'For headers, signatures and short spaces.'],
+      icono: ['Icon', 'For sleeves, cap sides, stamps and anywhere the name does not fit.'],
+      digital: ['Social media', 'Square 1000 px profile pictures, ready for round cropping.'],
+    } as Record<string, [string, string]>,
+    colors: 'Colors',
+    colorsNote:
+      'CMYK and Pantone values are approximate: check them against a physical guide and match threads and inks to it before production.',
+    names: ['Navy', 'PROOQ blue', 'Deep blue', 'Gray'],
+    rulesTitle: 'Usage rules',
+    rules: [
+      ['Send us a sample', 'before embroidering or printing the full run.'],
+      [
+        'For embroidery, use the “Embroidery” files',
+        'and digitize from the SVG or PDF. The PNG is for reference only.',
+      ],
+      [
+        'Dark fabric or background:',
+        'use the dark-background or white version. Light: the light-background, navy or black version.',
+      ],
+      ['Under 8 cm (3.15 in) wide:', 'embroider the icon only.'],
+      ['Do not rotate, stretch or recolor', 'the logo, and do not add shadows or outlines.'],
+      ['Leave clear space around it,', 'at least the thickness of a hexagon.'],
+    ],
+    contact: 'Need another format or have a question? Write to',
+    or: 'or message us on',
+    wa: 'Hi, I have a question about the PROOQ logo.',
+  },
+};
+
+const t = COPY[lang];
+
+// CMYK: conversión con perfil SWOP. Pantone: el más cercano, por confirmar con guía física.
+const COLORS = [
+  ['#0A2540', '10 37 64', '64 56 29 69', '282 C'],
+  ['#1E5BB8', '30 91 184', '95 53 0 2', '2935 C'],
+  ['#0B1F73', '11 31 115', '97 88 6 31', '2748 C'],
+  ['#6B7280', '107 114 128', '50 36 23 20', '430 C'],
+];
+---
+
+<div class="kit">
+  <header class="top">
+    <a href="/" aria-label={t.home}>
+      <img src={`${DIR}svg/prooq-logo-color-fondo-oscuro.svg`} alt="PROOQ" width="120" height="73" />
+    </a>
+    <a href={t.other.href} hreflang={lang === 'es' ? 'en' : 'es'} class="lang">{t.other.label}</a>
+  </header>
+
+  <main>
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h1>{t.title}</h1>
+    <p class="lead">{t.lead}</p>
+    <a class="all" href={DIR + kit.zip.file} download>{t.all} (ZIP, {size(kit.zip.bytes)})</a>
+
+    <dl class="formats">
+      {t.formats.map(([name, text]) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+
+    {groups.map((group) => {
+      const [title, note] = t.groups[group.id] ?? [group.id, ''];
+      return (
+        <section id={group.id}>
+          <h2>{title}</h2>
+          <p class="note">{note}</p>
+          <div class="grid">
+            {group.items.map((item) => (
+              <article>
+                <div class:list={['preview', item.bg]}>
+                  <img src={DIR + item.preview} alt={`${title}: ${item.label[lang]}`} loading="lazy" />
+                </div>
+                <h3>{item.label[lang]}</h3>
+                <p class="files">
+                  {(['svg', 'pdf', 'png'] as const).map((ext) => {
+                    const f = item[ext];
+                    return (
+                      f && (
+                        <a
+                          href={DIR + f.file}
+                          download
+                          title={[f.px && `${f.px} px`, size(f.bytes)].filter(Boolean).join(' · ')}
+                          aria-label={`${ext.toUpperCase()}: ${title}, ${item.label[lang]}`}
+                        >
+                          {ext.toUpperCase()}
+                        </a>
+                      )
+                    );
+                  })}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+      );
+    })}
+
+    <section id="colores">
+      <h2>{t.colors}</h2>
+      <p class="note">{t.colorsNote}</p>
+      <div class="grid">
+        {COLORS.map(([hex, rgb, cmyk, pantone], i) => (
+          <article class="color">
+            <div class="swatch" style={`background:${hex}`}></div>
+            <h3>{t.names[i]}</h3>
+            <p>HEX {hex}<br />RGB {rgb}<br />CMYK {cmyk}<br />Pantone {pantone}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="reglas">
+      <h2>{t.rulesTitle}</h2>
+      <ul>
+        {t.rules.map(([strong, rest]) => <li><strong>{strong}</strong> {rest}</li>)}
+      </ul>
+      <p class="contact">
+        {t.contact} <a href="mailto:info@prooq.com">info@prooq.com</a> {t.or}
+        <a href={`https://wa.me/50762082617?text=${encodeURIComponent(t.wa)}`} target="_blank" rel="noopener">WhatsApp</a>.
+      </p>
+    </section>
+  </main>
+</div>
+
+<style>
+  .kit {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 5rem;
+    font-family: var(--font-portal);
+    color: var(--color-text);
+    line-height: 1.6;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3.5rem;
+  }
+
+  .top img {
+    display: block;
+  }
+
+  .kit a {
+    color: var(--color-brand-light);
+  }
+
+  .eyebrow {
+    margin: 0 0 0.5rem;
+    color: var(--color-brand-light);
+    font-weight: 500;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .lead {
+    max-width: 62ch;
+    margin: 0 0 2rem;
+    color: var(--color-text-secondary);
+    font-size: 1.1rem;
+  }
+
+  .kit a.all {
+    display: inline-block;
+    padding: 0.85rem 1.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-brand);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .kit a.all:hover,
+  .kit a.all:focus-visible {
+    background: var(--color-brand-darker);
+  }
+
+  .formats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem 2.5rem;
+    margin: 3rem 0 0;
+  }
+
+  .formats dt {
+    font-weight: 700;
+  }
+
+  .formats dd {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  section {
+    margin-top: 4rem;
+    scroll-margin-top: 2rem;
+  }
+
+  h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  .note {
+    max-width: 70ch;
+    margin: 0 0 1.5rem;
+    color: var(--color-text-muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+  }
+
+  .preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    background: #fff;
+  }
+
+  .preview.dark {
+    background: #0a2540;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  }
+
+  .preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  h3 {
+    margin: 0.75rem 0 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+  }
+
+  .files a {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgb(77 159 255 / 0.4);
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .files a:hover,
+  .files a:focus-visible {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    color: #fff;
+  }
+
+  .swatch {
+    height: 90px;
+    border-radius: var(--radius-md);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  }
+
+  .color p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  ul {
+    max-width: 75ch;
+    margin: 1rem 0 0;
+    padding-left: 1.2rem;
+    list-style: disc;
+  }
+
+  li {
+    margin-bottom: 0.6rem;
+    color: var(--color-text-secondary);
+  }
+
+  li strong {
+    color: var(--color-text);
+  }
+
+  .contact {
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .formats {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
