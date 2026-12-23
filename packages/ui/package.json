@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./blog-loader": "./src/blog-loader.ts",
     "./*.astro": "./src/*.astro"
   },
   "scripts": {
