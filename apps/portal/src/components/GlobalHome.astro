@@ -5,6 +5,7 @@
  */
 import { ContactForm, WEB_PORTFOLIO } from '@prooq/ui';
 import kit from '../data/kit-marca.json';
+import SuiteHubShowcase from './SuiteHubShowcase.astro';
 
 export interface Props {
   lang: 'es' | 'en';
@@ -45,6 +46,19 @@ const COUNTRIES: { code: Code; name: Text; short: Text; place: Text }[] = [
 // Solo países cuyo catálogo ofrece el servicio. Las anclas son los `id` de
 // apps/<pais>/src/data/services.ts; si cambian allá, se cambian aquí.
 const SERVICES: { name: Text; text: Text; links: Partial<Record<Code, string>> }[] = [
+  {
+    name: { es: 'SuiteHub', en: 'SuiteHub' },
+    text: {
+      es: 'Software de gestión para PYMEs: ventas, inventario y reportes.',
+      en: 'Small business software: sales, inventory and reports.',
+    },
+    links: {
+      pty: '/pty/#suitehub',
+      usa: '/usa/services/#suitehub',
+      esp: '/esp/servicios/#suitehub',
+      ven: '/ven/servicios/#suitehub',
+    },
+  },
   {
     name: { es: 'Redes y cableado', en: 'Networks and cabling' },
     text: {
@@ -104,19 +118,6 @@ const SERVICES: { name: Text; text: Text; links: Partial<Record<Code, string>> }
       ven: '/ven/servicios/#soporte',
     },
   },
-  {
-    name: { es: 'SuiteHub', en: 'SuiteHub' },
-    text: {
-      es: 'Software de gestión para PYMEs: ventas, inventario y reportes.',
-      en: 'Small business software: sales, inventory and reports.',
-    },
-    links: {
-      pty: '/pty/#suitehub',
-      usa: '/usa/services/#suitehub',
-      esp: '/esp/servicios/#suitehub',
-      ven: '/ven/servicios/#suitehub',
-    },
-  },
 ];
 
 const FEATURED = ['Dakamar', 'Fortune', 'Vieni Qua', 'Mansión Perruna'];
@@ -166,6 +167,7 @@ const t = COPY[lang];
       />
     </a>
     <nav>
+      <a class="jump" href="#suitehub">SuiteHub</a>
       <a class="jump" href="#servicios">{t.nav.services}</a>
       <a class="jump" href="#portafolio">{t.nav.work}</a>
       <a class="jump" href="#contacto">{t.nav.contact}</a>
@@ -195,6 +197,8 @@ const t = COPY[lang];
         ))}
       </div>
     </section>
+
+    <SuiteHubShowcase lang={lang} />
 
     <section id="servicios" class="light">
       <div class="wrap">

@@ -1,0 +1,348 @@
+---
+/**
+ * Franja de SuiteHub en la portada global. El visitante elige su tipo de negocio y ve
+ * la pantalla real de esa versión. Las capturas (con datos de demostración) son las de
+ * suitehub.net (repo suitehub/plataforma/sitio, public/images/products) a 1400 px, y las
+ * insignias, las del kit de marca de SuiteHub. Si cambian allá, se vuelven a copiar aquí.
+ */
+import { SUITEHUB } from '@prooq/config/suitehub';
+import carwashBadge from '../assets/suitehub/carwash.svg?url';
+import carwash from '../assets/suitehub/carwash.webp';
+import gymBadge from '../assets/suitehub/gym.svg?url';
+import gym from '../assets/suitehub/gym.webp';
+import logo from '../assets/suitehub/logo-blanco.png';
+import marketBadge from '../assets/suitehub/market.svg?url';
+import market from '../assets/suitehub/market.webp';
+import posBadge from '../assets/suitehub/pos.svg?url';
+import pos from '../assets/suitehub/pos.webp';
+import salonBadge from '../assets/suitehub/salon.svg?url';
+import salon from '../assets/suitehub/salon.webp';
+import tallerBadge from '../assets/suitehub/taller.svg?url';
+import taller from '../assets/suitehub/taller.webp';
+
+export interface Props {
+  lang: 'es' | 'en';
+}
+
+const { lang } = Astro.props;
+
+const BUSINESSES = [
+  {
+    slug: 'pos',
+    product: 'HUB POS',
+    name: { es: 'Restaurante', en: 'Restaurant' },
+    image: pos,
+    badge: posBadge,
+  },
+  {
+    slug: 'taller',
+    product: 'HUB Taller',
+    name: { es: 'Taller', en: 'Auto shop' },
+    image: taller,
+    badge: tallerBadge,
+  },
+  {
+    slug: 'market',
+    product: 'HUB Market',
+    name: { es: 'Minimarket', en: 'Mini-market' },
+    image: market,
+    badge: marketBadge,
+  },
+  {
+    slug: 'salon',
+    product: 'HUB Salon',
+    name: { es: 'Salón', en: 'Salon' },
+    image: salon,
+    badge: salonBadge,
+  },
+  {
+    slug: 'carwash',
+    product: 'HUB Carwash',
+    name: { es: 'Car wash', en: 'Car wash' },
+    image: carwash,
+    badge: carwashBadge,
+  },
+  {
+    slug: 'gym',
+    product: 'HUB Gym',
+    name: { es: 'Gimnasio', en: 'Gym' },
+    image: gym,
+    badge: gymBadge,
+  },
+];
+
+const COPY = {
+  es: {
+    title: 'Un sistema hecho para tu tipo de negocio',
+    lead: 'Ventas, inventario, clientes y reportes en un solo lugar, desde la computadora o el celular.',
+    facts: [
+      `Versiones para ${SUITEHUB.verticalCount} tipos de negocio`,
+      'Factura electrónica activa en Panamá (DGI) y Venezuela (SENIAT)',
+      'En español e inglés, para una o varias sucursales',
+    ],
+    from: 'Desde',
+    month: 'al mes',
+    demo: 'Pedir una demo',
+    site: { label: 'Ver SuiteHub', href: SUITEHUB.url },
+    pick: '¿Qué negocio tienes?',
+    alt: 'Pantalla principal de',
+    more: 'Conocer',
+    vertical: (slug: string) => `${SUITEHUB.url}verticales/${slug}/`,
+  },
+  en: {
+    title: 'A system built for your type of business',
+    lead: 'Sales, inventory, customers and reports in one place, from your computer or phone.',
+    facts: [
+      `Versions for ${SUITEHUB.verticalCount} types of business`,
+      'Electronic invoicing live in Panama (DGI) and Venezuela (SENIAT)',
+      'In English and Spanish, for one or several locations',
+    ],
+    from: 'From',
+    month: 'a month',
+    demo: 'Request a demo',
+    site: { label: 'Visit SuiteHub', href: `${SUITEHUB.url}en/` },
+    pick: 'What kind of business do you have?',
+    alt: 'Main screen of',
+    more: 'Discover',
+    vertical: (slug: string) => `${SUITEHUB.url}en/verticals/${slug}`,
+  },
+};
+const t = COPY[lang];
+---
+
+<section id="suitehub" class="suitehub">
+  <div class="inner">
+    <div class="copy">
+      <img class="logo" src={logo.src} width={logo.width} height={logo.height} alt="SuiteHub" />
+      <h2>{t.title}</h2>
+      <p>{t.lead}</p>
+      <ul>
+        {t.facts.map((f) => <li>{f}</li>)}
+      </ul>
+      <p class="price">{t.from} <strong>${SUITEHUB.priceFromUsd}</strong> {t.month}</p>
+      <div class="actions">
+        <a class="demo" href="#contacto">{t.demo}</a>
+        <a class="site" href={t.site.href} target="_blank" rel="noopener">{t.site.label}</a>
+      </div>
+    </div>
+
+    <div class="screens">
+      <p class="pick" id="suitehub-pick">{t.pick}</p>
+      <div class="options" role="group" aria-labelledby="suitehub-pick">
+        {BUSINESSES.map((b, i) => (
+          <button type="button" data-show={b.slug} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <img src={b.badge} alt="" width="26" height="26" />
+            {b.name[lang]}
+          </button>
+        ))}
+      </div>
+      {BUSINESSES.map((b, i) => (
+        <figure data-screen={b.slug} hidden={i > 0}>
+          <img
+            src={b.image.src}
+            width={b.image.width}
+            height={b.image.height}
+            alt={`${t.alt} ${b.product}`}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <a href={t.vertical(b.slug)} target="_blank" rel="noopener">{t.more} {b.product} →</a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.suitehub');
+  const buttons = root?.querySelectorAll<HTMLButtonElement>('button[data-show]') ?? [];
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+      for (const screen of root?.querySelectorAll<HTMLElement>('[data-screen]') ?? []) {
+        screen.hidden = screen.dataset.screen !== button.dataset.show;
+      }
+    });
+  }
+
+  // La demo se pide en el formulario de la portada: deja SuiteHub ya elegido.
+  root?.querySelector('.demo')?.addEventListener('click', () => {
+    const interest = document.querySelector<HTMLSelectElement>('#contacto select[name=interes]');
+    const option = [...(interest?.options ?? [])].find((o) => o.value.includes('SuiteHub'));
+    if (interest && option) interest.value = option.value;
+  });
+</script>
+
+<style>
+  .suitehub {
+    padding-block: 4.5rem;
+    background: #0a2540;
+  }
+
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3.5rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-inline: 1.5rem;
+  }
+
+  h2,
+  p,
+  ul,
+  figure {
+    margin: 0;
+  }
+
+  .logo {
+    width: 210px;
+    height: auto;
+    margin-bottom: 1.5rem;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .copy > p {
+    margin-top: 0.9rem;
+    color: #cfdbec;
+    font-size: 1.06rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 1.1rem;
+    padding-left: 1.1rem;
+  }
+
+  li::marker {
+    color: #5b9bff;
+  }
+
+  .copy .price {
+    margin-top: 1.4rem;
+    color: #fff;
+  }
+
+  .price strong {
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.1rem;
+  }
+
+  .actions a {
+    padding: 0.8rem 1.3rem;
+    border: 2px solid #5f7898;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .actions .demo {
+    border-color: #2a6bd0;
+    background: #2a6bd0;
+  }
+
+  .actions a:hover {
+    border-color: #5b9bff;
+  }
+
+  .actions .demo:hover {
+    background: #1e5bb8;
+  }
+
+  .pick {
+    font-weight: 600;
+  }
+
+  .options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0.7rem 0 1rem;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.8rem 0.45rem 0.5rem;
+    border: 0;
+    border-radius: 8px;
+    background: #15375c;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  button:hover {
+    background: #1d4873;
+  }
+
+  button[aria-pressed='true'] {
+    background: #fff;
+    color: #0a2540;
+  }
+
+  .suitehub :focus-visible {
+    outline-color: #fff;
+  }
+
+  figure img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 18px 40px rgb(6 13 28 / 0.35);
+  }
+
+  figcaption {
+    margin-top: 0.8rem;
+    font-weight: 600;
+  }
+
+  figcaption a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1000px) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .suitehub {
+      padding-block: 3.25rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* A lo ancho de un celular la pantalla completa no se lee: se muestra la parte de arriba a la izquierda. */
+    figure img {
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      object-position: left top;
+    }
+  }
+</style>
