@@ -118,7 +118,8 @@ El blog vive en la base de datos (tabla `blog_posts`), no en archivos `.md` del 
 3. Al publicarlo queda guardado al instante, pero el sitio es estático: **solo aparece tras un
    nuevo build/deploy**. El build trae los artículos desde la API, los renderiza en
    `/<pais>/blog/<slug>` con JSON-LD `Article` + `BreadcrumbList` y regenera el
-   `sitemap-index.xml` de ese país.
+   `sitemap-index.xml` de ese país. Si a un país le faltan artículos, el deploy se
+   detiene antes de subir las páginas (`scripts/verificar-blog.mjs`).
 
 ---
 

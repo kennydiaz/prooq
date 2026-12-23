@@ -141,6 +141,18 @@ jobs:
         if: steps.ssh.outputs.conectado == 'true'
         run: pnpm build
 
+      # Si a un país le faltan artículos, compila otra vez; si siguen faltando, el
+      # deploy se detiene aquí y las páginas de producción quedan como estaban.
+      - name: Check blog posts
+        if: steps.ssh.outputs.conectado == 'true'
+        run: |
+          node scripts/verificar-blog.mjs && exit 0
+          echo "::warning::El blog no quedó completo. Se compila otra vez."
+          pnpm exec turbo run build --force
+          node scripts/verificar-blog.mjs && exit 0
+          echo "::error::Faltan artículos del blog. No se subieron las páginas: el sitio sigue como estaba."
+          exit 1
+
       - name: Deploy frontend via rsync
         if: steps.ssh.outputs.conectado == 'true'
         env:
