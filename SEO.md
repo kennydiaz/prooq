@@ -131,5 +131,6 @@ El blog vive en la base de datos (tabla `blog_posts`), no en archivos `.md` del 
   página es una mejora futura — se pasa con la prop `image` del `BaseLayout`/`Seo`.
 - **Favicons**: el set vive en [apps/portal/public/favicons/](apps/portal/public/favicons/) y se
   referencia con ruta absoluta `/favicons/…` (válida para todas las apps en producción, ya que
-  comparten el dominio `prooq.com`). Se regeneran desde `favicon.svg` con `sharp`.
+  comparten el dominio `prooq.com`). Los genera `node scripts/kit-marca.mjs`, junto
+  con el kit de marca; si cambian, sube el `?v=` en `Seo.astro`.
 - **Analítica**: prooq.com usa su propio `VisitTracker` (vía la API) en lugar de Google Analytics.

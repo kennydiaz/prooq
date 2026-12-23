@@ -11,7 +11,7 @@ export interface Props {
 }
 
 const { lang = 'es' } = Astro.props;
-const DIR = '/kit-de-marca/';
+const url = (file: string): string => `/kit-de-marca/${file}?v=${kit.version}`;
 
 interface FileInfo {
   file: string;
@@ -57,8 +57,8 @@ const COPY = {
         'Para mangas, laterales de gorra, sellos y espacios donde no cabe el nombre.',
       ],
       digital: [
-        'Redes sociales',
-        'Fotos de perfil cuadradas de 1000 px, listas para el recorte redondo.',
+        'Redes y pantallas',
+        'Fotos de perfil de 1000 px, listas para el recorte redondo, y el ícono simplificado para tamaños de menos de 32 px.',
       ],
     } as Record<string, [string, string]>,
     colors: 'Colores',
@@ -76,7 +76,7 @@ const COPY = {
         'Tela o fondo oscuro:',
         'versión para fondo oscuro o blanca. Claro: versión para fondo claro, navy o negra.',
       ],
-      ['Menos de 8 cm de ancho:', 'borda solo el ícono.'],
+      ['Menos de 8 cm de ancho:', 'borda solo el ícono, que funciona desde unos 3 cm.'],
       ['No gires, estires ni cambies los colores', 'del logo, y no le pongas sombra ni contorno.'],
       ['Deja espacio libre alrededor,', 'como mínimo del grosor de un hexágono.'],
     ],
@@ -104,7 +104,10 @@ const COPY = {
       logo: ['Main logo', 'For print, signage, screen printing and documents.'],
       horizontal: ['Horizontal logo', 'For headers, signatures and short spaces.'],
       icono: ['Icon', 'For sleeves, cap sides, stamps and anywhere the name does not fit.'],
-      digital: ['Social media', 'Square 1000 px profile pictures, ready for round cropping.'],
+      digital: [
+        'Social media and screens',
+        'Profile pictures at 1000 px, ready for round cropping, and the simplified icon for sizes under 32 px.',
+      ],
     } as Record<string, [string, string]>,
     colors: 'Colors',
     colorsNote:
@@ -121,7 +124,10 @@ const COPY = {
         'Dark fabric or background:',
         'use the dark-background or white version. Light: the light-background, navy or black version.',
       ],
-      ['Under 8 cm (3.15 in) wide:', 'embroider the icon only.'],
+      [
+        'Under 8 cm (3.15 in) wide:',
+        'embroider the icon only, which works from about 3 cm (1.2 in).',
+      ],
       ['Do not rotate, stretch or recolor', 'the logo, and do not add shadows or outlines.'],
       ['Leave clear space around it,', 'at least the thickness of a hexagon.'],
     ],
@@ -145,7 +151,7 @@ const COLORS = [
 <div class="kit">
   <header class="top">
     <a href="/" aria-label={t.home}>
-      <img src={`${DIR}svg/prooq-logo-color-fondo-oscuro.svg`} alt="PROOQ" width="120" height="73" />
+      <img src={url('svg/prooq-logo-color-fondo-oscuro.svg')} alt="PROOQ" width="120" height="73" />
     </a>
     <a href={t.other.href} hreflang={lang === 'es' ? 'en' : 'es'} class="lang">{t.other.label}</a>
   </header>
@@ -154,7 +160,7 @@ const COLORS = [
     <p class="eyebrow">{t.eyebrow}</p>
     <h1>{t.title}</h1>
     <p class="lead">{t.lead}</p>
-    <a class="all" href={DIR + kit.zip.file} download>{t.all} (ZIP, {size(kit.zip.bytes)})</a>
+    <a class="all" href={url(kit.zip.file)} download>{t.all} (ZIP, {size(kit.zip.bytes)})</a>
 
     <dl class="formats">
       {t.formats.map(([name, text]) => (
@@ -175,7 +181,7 @@ const COLORS = [
             {group.items.map((item) => (
               <article>
                 <div class:list={['preview', item.bg]}>
-                  <img src={DIR + item.preview} alt={`${title}: ${item.label[lang]}`} loading="lazy" />
+                  <img src={url(item.preview)} alt={`${title}: ${item.label[lang]}`} loading="lazy" />
                 </div>
                 <h3>{item.label[lang]}</h3>
                 <p class="files">
@@ -184,7 +190,7 @@ const COLORS = [
                     return (
                       f && (
                         <a
-                          href={DIR + f.file}
+                          href={url(f.file)}
                           download
                           title={[f.px && `${f.px} px`, size(f.bytes)].filter(Boolean).join(' · ')}
                           aria-label={`${ext.toUpperCase()}: ${title}, ${item.label[lang]}`}

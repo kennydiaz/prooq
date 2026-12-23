@@ -17,7 +17,8 @@ Blanco       HEX #FFFFFF
 Reglas
 ------
 - Para bordar usa los archivos "bordado": no llevan la línea gris, que es
-  demasiado fina para la aguja. Ancho mínimo sugerido: 8 cm. Más pequeño, el ícono.
+  demasiado fina para la aguja. Ancho mínimo sugerido: 8 cm. Más pequeño, el
+  ícono, desde 3 cm. En pantalla, a menos de 32 px, el ícono "pequeno".
 - Tela o fondo oscuro: versión "oscuro" o "blanco". Claro: "claro", "navy" o "negro".
 - No gires, estires, cambies de color ni pongas sombra o contorno al logo.
 - Deja alrededor un espacio libre igual al grosor de un hexágono, como mínimo.

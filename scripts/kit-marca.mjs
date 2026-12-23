@@ -11,10 +11,14 @@
  * de menos de 1 mm), con el nombre más cerca de los hexágonos, sin las piezas que
  * van tapadas y con 2 hilos como máximo.
  *
+ * El ícono (el panal, aprobado por Kenny el 2026-12-23) se dibuja aquí con honeycomb().
+ * De ahí salen también las fotos de perfil y apps/portal/public/favicons/.
+ *
  * Uso, desde la raíz del repo:  node scripts/kit-marca.mjs
  * Requiere ImageMagick 7 (magick), Google Chrome o Edge y el tar.exe de Windows.
  */
 import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -25,6 +29,7 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const MARCA = resolve(REPO, '../marca/prooq-paquete-marca');
 const OUT = join(REPO, 'apps/portal/public/kit-de-marca');
 const DATA = join(REPO, 'apps/portal/src/data/kit-marca.json');
+const FAVICONS = join(REPO, 'apps/portal/public/favicons');
 const ZIP = 'prooq-kit-de-marca.zip';
 const TAR = 'C:/Windows/System32/tar.exe';
 const CHROME = [
@@ -60,6 +65,46 @@ ${symbol.join('\n')}
   <g transform="translate(0 -13)">
 ${wordmark.join('\n')}
   </g>
+</svg>
+`;
+}
+
+/**
+ * Ícono: los tres hexágonos del logo en panal, los tres en anillo.
+ * small: los tres llenos, para tamaños de menos de 32 px, donde los anillos se cierran.
+ * El círculo que lo envuelve está centrado en 0,0, así que calza en un recorte redondo.
+ */
+const RADIUS = 54;
+const STEP = 57.6;
+const hexagon = (r, [cx, cy]) =>
+  `M${[0, 60, 120, 180, 240, 300]
+    .map((deg) => (deg * Math.PI) / 180)
+    .map((a) => `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`)
+    .join('L')}Z`;
+
+function honeycomb(main, accent, { small = false, side = 0, shift = 0, bg = '', round = 0 } = {}) {
+  const h = (STEP * Math.sqrt(3)) / 2;
+  const ring = (c) => hexagon(RADIUS, c) + (small ? '' : hexagon(RADIUS * 0.64, c));
+  const cell = (d, color) => `  <path fill="${color}" fill-rule="evenodd" d="${d}"/>`;
+  const f = (n) => n.toFixed(2);
+  // Sin side: caja ajustada al dibujo. Con side: cuadrado de ese lado, con fondo.
+  const box = side
+    ? [shift - side / 2, -side / 2, side, side]
+    : [
+        -STEP / 2 - RADIUS - 4,
+        -h - (RADIUS * Math.sqrt(3)) / 2 - 4,
+        1.5 * STEP + 2 * RADIUS + 8,
+        2 * h + RADIUS * Math.sqrt(3) + 8,
+      ];
+  const [x, y, w, t] = box.map(f);
+  const back = bg
+    ? `  <rect x="${x}" y="${y}" width="${w}" height="${t}" rx="${f(side * round)}" fill="${bg}"/>\n`
+    : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${t}" width="${w}" height="${t}" role="img" aria-label="PROOQ">
+<title>PROOQ</title>
+${back}${cell(ring([-STEP / 2, -h]), main)}
+${cell(ring([-STEP / 2, h]), main)}
+${cell(ring([STEP, 0]), accent)}
 </svg>
 `;
 }
@@ -140,18 +185,18 @@ const GROUPS = [
   {
     id: 'icono',
     items: [
-      ['icono-fondo-claro', '04-icono/prooq-sello-centrado-color-navy.svg', onLight, 'light', 3000],
-      ['icono-fondo-oscuro', '04-icono/prooq-sello-centrado-negativo.svg', onDark, 'dark', 3000],
+      ['icono-fondo-claro', () => honeycomb(NAVY, BLUE), onLight, 'light', 3000],
+      ['icono-fondo-oscuro', () => honeycomb(WHITE, BLUE_ON_DARK), onDark, 'dark', 3000],
       [
         'icono-negro',
-        '04-icono/prooq-sello-centrado-mono-negro.svg',
+        () => honeycomb('#000000', '#000000'),
         L('Una tinta, negro', 'One ink, black'),
         'light',
         3000,
       ],
       [
         'icono-blanco',
-        '04-icono/prooq-sello-centrado-mono-blanco.svg',
+        () => honeycomb(WHITE, WHITE),
         L('Una tinta, blanco', 'One ink, white'),
         'dark',
         3000,
@@ -160,22 +205,48 @@ const GROUPS = [
   },
 ];
 
-// Fotos de perfil: cuadradas, a sangre; el ícono cabe en el recorte redondo de las redes.
-const AVATARS = [
+// Uso digital. Las fotos de perfil son cuadradas y a sangre: solo PNG.
+const AVATAR = { side: 340 };
+const DIGITAL = [
   [
     'perfil-navy',
-    '04-icono/prooq-sello-centrado-negativo.svg',
-    NAVY,
+    honeycomb(WHITE, BLUE_ON_DARK, { ...AVATAR, bg: NAVY }),
     L('Foto de perfil, navy', 'Profile picture, navy'),
     'dark',
+    1000,
   ],
   [
     'perfil-blanco',
-    '04-icono/prooq-sello-centrado-color-navy.svg',
-    WHITE,
+    honeycomb(NAVY, BLUE, { ...AVATAR, bg: WHITE }),
     L('Foto de perfil, blanca', 'Profile picture, white'),
     'light',
+    1000,
   ],
+  [
+    'icono-pequeno-fondo-claro',
+    honeycomb(NAVY, BLUE, { small: true }),
+    L('Ícono pequeño, fondo claro', 'Small icon, light background'),
+    'light',
+    0,
+  ],
+  [
+    'icono-pequeno-fondo-oscuro',
+    honeycomb(WHITE, BLUE_ON_DARK, { small: true }),
+    L('Ícono pequeño, fondo oscuro', 'Small icon, dark background'),
+    'dark',
+    0,
+  ],
+];
+
+// Favicons: sobre navy, para que se vean igual en pestañas claras y oscuras.
+const tile = (options) => honeycomb(WHITE, BLUE_ON_DARK, { bg: NAVY, shift: 9, ...options });
+const FAVICON_SMALL = tile({ small: true, side: 236, round: 0.2 });
+const FAVICON_FILES = [
+  ['favicon-16.png', FAVICON_SMALL, 16],
+  ['favicon-32.png', FAVICON_SMALL, 32],
+  ['apple-touch-icon.png', tile({ side: 290 }), 180],
+  ['icon-192.png', tile({ side: 270, round: 0.2 }), 192],
+  ['icon-512.png', tile({ side: 270, round: 0.2 }), 512],
 ];
 
 const LEEME = `PROOQ · Kit de marca / Brand kit
@@ -197,7 +268,8 @@ Blanco       HEX #FFFFFF
 Reglas
 ------
 - Para bordar usa los archivos "bordado": no llevan la línea gris, que es
-  demasiado fina para la aguja. Ancho mínimo sugerido: 8 cm. Más pequeño, el ícono.
+  demasiado fina para la aguja. Ancho mínimo sugerido: 8 cm. Más pequeño, el
+  ícono, desde 3 cm. En pantalla, a menos de 32 px, el ícono "pequeno".
 - Tela o fondo oscuro: versión "oscuro" o "blanco". Claro: "claro", "navy" o "negro".
 - No gires, estires, cambies de color ni pongas sombra o contorno al logo.
 - Deja alrededor un espacio libre igual al grosor de un hexágono, como mínimo.
@@ -292,6 +364,26 @@ async function png(svgFile, file, width) {
   ]);
 }
 
+/** Rasteriza un SVG cuadrado, ya con su fondo, al tamaño exacto. */
+async function square(svg, file, px, dir) {
+  mkdirSync(dir, { recursive: true });
+  const svgFile = join(dir, 'cuadrado.svg');
+  writeFileSync(svgFile, svg);
+  await run('magick', [
+    '-background',
+    'none',
+    '-density',
+    String(Math.max(300, Number(density(svgFile, px)))),
+    svgFile,
+    '-resize',
+    `${px}x${px}!`,
+    '-strip',
+    '-depth',
+    '8',
+    `PNG32:${file}`,
+  ]);
+}
+
 if (!CHROME) throw new Error('No encontré Chrome ni Edge para generar los PDF');
 if (!existsSync(MARCA)) throw new Error(`No encontré el paquete de marca en ${MARCA}`);
 
@@ -329,33 +421,31 @@ try {
       };
     }),
   );
-  const avatarTasks = AVATARS.map(([id, src, bgColor, label, bg]) => async () => {
+  const digitalTasks = DIGITAL.map(([id, svg, label, bg, px]) => async () => {
     const file = `png/prooq-${id}.png`;
-    const svgFile = join(MARCA, src);
-    await run('magick', [
-      '-background',
-      'none',
-      '-density',
-      density(svgFile, 640),
-      svgFile,
-      '-trim',
-      '+repage',
-      '-resize',
-      '640x',
-      '-background',
-      bgColor,
-      '-gravity',
-      'center',
-      '-extent',
-      '1000x1000',
-      '-flatten',
-      '-strip',
-      join(OUT, file),
-    ]);
-    return { group: 'digital', item: { id, label, bg, preview: file, png: await pngEntry(file) } };
+    if (px) {
+      await square(svg, join(OUT, file), px, join(tmp, id));
+      return {
+        group: 'digital',
+        item: { id, label, bg, preview: file, png: await pngEntry(file) },
+      };
+    }
+    const svgFile = `svg/prooq-${id}.svg`;
+    writeFileSync(join(OUT, svgFile), svg);
+    await png(join(OUT, svgFile), join(OUT, file), 1000);
+    return {
+      group: 'digital',
+      item: { id, label, bg, preview: svgFile, svg: entry(svgFile), png: await pngEntry(file) },
+    };
   });
+  writeFileSync(join(FAVICONS, 'favicon.svg'), FAVICON_SMALL);
+  const faviconTasks = FAVICON_FILES.map(
+    ([file, svg, px]) =>
+      () =>
+        square(svg, join(FAVICONS, file), px, join(tmp, file)),
+  );
 
-  const done = await pool([...logoTasks, ...avatarTasks]);
+  const done = (await pool([...logoTasks, ...digitalTasks, ...faviconTasks])).filter(Boolean);
   const groups = [...GROUPS.map((g) => g.id), 'digital'].map((id) => ({
     id,
     items: done.filter((d) => d.group === id).map((d) => d.item),
@@ -363,7 +453,11 @@ try {
 
   writeFileSync(join(OUT, 'LEEME.txt'), LEEME.replace(/\n/g, '\r\n'));
   await run(TAR, ['-a', '-c', '-f', join(OUT, ZIP), '-C', OUT, 'LEEME.txt', 'svg', 'pdf', 'png']);
-  writeFileSync(DATA, `${JSON.stringify({ zip: entry(ZIP), groups }, null, 2)}\n`);
+  // Va en los enlaces (?v=): el CDN guarda los archivos varios días con el mismo nombre.
+  const hash = createHash('sha1').update(LEEME);
+  for (const g of groups) for (const i of g.items) hash.update(readFileSync(join(OUT, i.preview)));
+  const version = hash.digest('hex').slice(0, 8);
+  writeFileSync(DATA, `${JSON.stringify({ version, zip: entry(ZIP), groups }, null, 2)}\n`);
   console.log(`Listo: ${OUT} · ZIP ${(entry(ZIP).bytes / 1048576).toFixed(1)} MB`);
 } finally {
   rmSync(tmp, { recursive: true, force: true });

@@ -1,7 +1,8 @@
 {
+  "version": "d713e461",
   "zip": {
     "file": "prooq-kit-de-marca.zip",
-    "bytes": 2953027
+    "bytes": 3061679
   },
   "groups": [
     {
@@ -252,16 +253,16 @@
           "preview": "svg/prooq-icono-fondo-claro.svg",
           "svg": {
             "file": "svg/prooq-icono-fondo-claro.svg",
-            "bytes": 821
+            "bytes": 779
           },
           "pdf": {
             "file": "pdf/prooq-icono-fondo-claro.pdf",
-            "bytes": 1837
+            "bytes": 1892
           },
           "png": {
             "file": "png/prooq-icono-fondo-claro.png",
-            "bytes": 209854,
-            "px": "3180×2778"
+            "bytes": 257560,
+            "px": "3180×3163"
           }
         },
         {
@@ -274,16 +275,16 @@
           "preview": "svg/prooq-icono-fondo-oscuro.svg",
           "svg": {
             "file": "svg/prooq-icono-fondo-oscuro.svg",
-            "bytes": 821
+            "bytes": 779
           },
           "pdf": {
             "file": "pdf/prooq-icono-fondo-oscuro.pdf",
-            "bytes": 1836
+            "bytes": 1881
           },
           "png": {
             "file": "png/prooq-icono-fondo-oscuro.png",
-            "bytes": 154392,
-            "px": "3180×2778"
+            "bytes": 194848,
+            "px": "3180×3163"
           }
         },
         {
@@ -296,16 +297,16 @@
           "preview": "svg/prooq-icono-negro.svg",
           "svg": {
             "file": "svg/prooq-icono-negro.svg",
-            "bytes": 821
+            "bytes": 779
           },
           "pdf": {
             "file": "pdf/prooq-icono-negro.pdf",
-            "bytes": 1821
+            "bytes": 1866
           },
           "png": {
             "file": "png/prooq-icono-negro.png",
-            "bytes": 126323,
-            "px": "3180×2778"
+            "bytes": 149448,
+            "px": "3180×3163"
           }
         },
         {
@@ -318,16 +319,16 @@
           "preview": "svg/prooq-icono-blanco.svg",
           "svg": {
             "file": "svg/prooq-icono-blanco.svg",
-            "bytes": 821
+            "bytes": 779
           },
           "pdf": {
             "file": "pdf/prooq-icono-blanco.pdf",
-            "bytes": 1821
+            "bytes": 1867
           },
           "png": {
             "file": "png/prooq-icono-blanco.png",
-            "bytes": 137780,
-            "px": "3180×2778"
+            "bytes": 167703,
+            "px": "3180×3163"
           }
         }
       ]
@@ -345,7 +346,7 @@
           "preview": "png/prooq-perfil-navy.png",
           "png": {
             "file": "png/prooq-perfil-navy.png",
-            "bytes": 98011,
+            "bytes": 46021,
             "px": "1000×1000"
           }
         },
@@ -359,8 +360,44 @@
           "preview": "png/prooq-perfil-blanco.png",
           "png": {
             "file": "png/prooq-perfil-blanco.png",
-            "bytes": 96656,
+            "bytes": 45517,
             "px": "1000×1000"
+          }
+        },
+        {
+          "id": "icono-pequeno-fondo-claro",
+          "label": {
+            "es": "Ícono pequeño, fondo claro",
+            "en": "Small icon, light background"
+          },
+          "bg": "light",
+          "preview": "svg/prooq-icono-pequeno-fondo-claro.svg",
+          "svg": {
+            "file": "svg/prooq-icono-pequeno-fondo-claro.svg",
+            "bytes": 546
+          },
+          "png": {
+            "file": "png/prooq-icono-pequeno-fondo-claro.png",
+            "bytes": 49686,
+            "px": "1060×1054"
+          }
+        },
+        {
+          "id": "icono-pequeno-fondo-oscuro",
+          "label": {
+            "es": "Ícono pequeño, fondo oscuro",
+            "en": "Small icon, dark background"
+          },
+          "bg": "dark",
+          "preview": "svg/prooq-icono-pequeno-fondo-oscuro.svg",
+          "svg": {
+            "file": "svg/prooq-icono-pequeno-fondo-oscuro.svg",
+            "bytes": 546
+          },
+          "png": {
+            "file": "png/prooq-icono-pequeno-fondo-oscuro.png",
+            "bytes": 37484,
+            "px": "1060×1054"
           }
         }
       ]
