@@ -11,7 +11,7 @@ Monorepo de [prooq.com](https://prooq.com) — portal raíz + 4 sucursales país
 
 | App | Carpeta | URL pública | DB (`country`) | Fondo animado |
 |-----|---------|-------------|----------------|---------------|
-| 🌐 Portal raíz | [apps/portal/](apps/portal/) | `prooq.com` | — | Warp / hiperespacio |
+| 🌐 Portal raíz | [apps/portal/](apps/portal/) | `prooq.com` | — | — |
 | 🇵🇦 Panamá | [apps/pty/](apps/pty/) | `prooq.com/pty/` | `PA` | Starfield |
 | 🇺🇸 Estados Unidos | [apps/usa/](apps/usa/) | `prooq.com/usa/` | `US` | Red de constelaciones |
 | 🇪🇸 España | [apps/esp/](apps/esp/) | `prooq.com/esp/` | `ES` | Nebulosa pulsante |
@@ -49,8 +49,8 @@ prooq/
 │   ├── config/          # tsconfig, biome, tokens TS, tipos Country, SOCIAL_LINKS
 │   ├── styles/          # Tailwind v4 (@theme tokens + globals + sections)
 │   ├── ui/              # componentes Astro: base (Header, Footer, ChatFab, CountriesMenu,
-│   │                    #   Hero, NeonPriceSticker, SocialLinks), fondos animados
-│   │                    #   (Warp, Starfield, ConstellationNetwork, Nebula, MeteorShower) y VisitTracker
+│   │                    #   Hero, SocialLinks), fondos animados
+│   │                    #   (Starfield, ConstellationNetwork, Nebula, MeteorShower) y VisitTracker
 │   └── data-client/     # cliente TS tipado para la API: clients, downloads, chat,
 │                        #   gallery, stats, track, team
 │
