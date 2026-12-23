@@ -9,8 +9,10 @@ import type { Country } from '@prooq/config/tailwind.preset';
 
 export interface Props {
   country?: Country;
+  /** Pregunta el país. Para la portada global: en las demás ya lo dice la ruta. */
+  askCountry?: boolean;
 }
-const { country = 'pty' } = Astro.props;
+const { country = 'pty', askCountry = false } = Astro.props;
 const endpoint = import.meta.env.PUBLIC_LEADS_URL || 'https://hubpro.prooq.com/lead.php';
 const en = country === 'usa';
 const t = en
@@ -21,6 +23,14 @@ const t = en
       empresa: 'Company (optional)',
       email: 'Email',
       telefono: 'Phone / WhatsApp',
+      pais: 'Your country',
+      paises: {
+        pty: 'Panama',
+        usa: 'United States',
+        esp: 'Spain',
+        ven: 'Venezuela',
+        otro: 'Other',
+      },
       interes: 'What are you interested in?',
       mensaje: 'Message',
       enviar: 'Send',
@@ -43,6 +53,14 @@ const t = en
       empresa: 'Empresa (opcional)',
       email: 'Correo',
       telefono: 'Teléfono / WhatsApp',
+      pais: 'Tu país',
+      paises: {
+        pty: 'Panamá',
+        usa: 'Estados Unidos',
+        esp: 'España',
+        ven: 'Venezuela',
+        otro: 'Otro',
+      },
       interes: '¿Qué te interesa?',
       mensaje: 'Mensaje',
       enviar: 'Enviar',
@@ -73,7 +91,13 @@ const t = en
         <input name="empresa" maxlength="150" placeholder={t.empresa} aria-label={t.empresa} autocomplete="organization" />
         <input type="email" name="email" maxlength="150" placeholder={t.email} aria-label={t.email} autocomplete="email" />
         <input type="tel" name="telefono" maxlength="40" placeholder={t.telefono} aria-label={t.telefono} autocomplete="tel" />
-        <select name="interes" class="cf-full" aria-label={t.interes}>
+        {askCountry && (
+          <select name="pais" required aria-label={t.pais}>
+            <option value="">{t.pais}</option>
+            {Object.entries(t.paises).map(([code, name]) => <option value={code}>{name}</option>)}
+          </select>
+        )}
+        <select name="interes" class:list={[{ 'cf-full': !askCountry }]} aria-label={t.interes}>
           <option value="">{t.interes}</option>
           {t.opciones.map((o) => <option value={o}>{o}</option>)}
         </select>
@@ -147,7 +171,10 @@ const t = en
         return;
       }
       datos.set('t', String(Date.now() - inicio));
-      datos.set('pagina', location.pathname);
+      // HubPro guarda y avisa por correo el texto de `pagina`; no tiene campo de país.
+      const pais = form.querySelector<HTMLSelectElement>('select[name=pais]')?.selectedOptions[0];
+      datos.delete('pais');
+      datos.set('pagina', pais ? `${location.pathname} · País: ${pais.text}` : location.pathname);
       boton.disabled = true;
       estado.textContent = form.dataset.msgEnviando || '';
       try {

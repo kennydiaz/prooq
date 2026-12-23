@@ -61,6 +61,18 @@ export const SERVICES: readonly DigitalService[] = [
     ],
   },
   {
+    icon: '📹',
+    id: 'seguridad',
+    title: 'Seguridad Electrónica',
+    description: 'Videovigilancia y control de acceso profesional.',
+    features: [
+      'Videovigilancia (CCTV)',
+      'Control de acceso',
+      'Alarmas y sensores',
+      'Integración con móviles',
+    ],
+  },
+  {
     icon: '🖨️',
     title: 'Impresoras y Periféricos',
     description: 'Instalación y configuración de impresoras y periféricos de oficina.',

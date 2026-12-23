@@ -63,7 +63,11 @@ const SERVICES: { name: Text; text: Text; links: Partial<Record<Code, string>> }
       es: 'Videovigilancia, control de acceso y alarmas.',
       en: 'Video surveillance, access control and alarms.',
     },
-    links: { pty: '/pty/servicios/#seguridad', usa: '/usa/services/#security' },
+    links: {
+      pty: '/pty/servicios/#seguridad',
+      usa: '/usa/services/#security',
+      ven: '/ven/servicios/#seguridad',
+    },
   },
   {
     name: { es: 'Automatización e IA', en: 'Automation and AI' },
@@ -237,7 +241,7 @@ const t = COPY[lang];
     </section>
 
     <div class="contact">
-      <ContactForm country={lang === 'en' ? 'usa' : 'pty'} />
+      <ContactForm country={lang === 'en' ? 'usa' : 'pty'} askCountry />
     </div>
   </main>
 
@@ -274,6 +278,8 @@ const t = COPY[lang];
   if (card) {
     card.classList.add('is-near');
     card.querySelector<HTMLElement>('.near')!.hidden = false;
+    const pais = document.querySelector<HTMLSelectElement>('select[name=pais]');
+    if (pais && !pais.value) pais.value = near as string;
   }
 </script>
 
