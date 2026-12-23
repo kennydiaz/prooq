@@ -1,0 +1,154 @@
+---
+/**
+ * Certificaciones vigentes, en la portada de cada sucursal.
+ *
+ * La lista sale de `CERTIFICATIONS` (@prooq/config/company); aquí solo se le pone ícono y
+ * área. Va en texto y sin logos: son marcas de terceros con reglas propias de uso.
+ * La licencia de la FAA solo vale en Estados Unidos y por eso siempre se dice el país.
+ */
+import { CERTIFICATIONS } from '@prooq/config/company';
+import Icon from './Icon.astro';
+import type { IconName } from './data/icons';
+
+export interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+
+const DETAILS: Record<(typeof CERTIFICATIONS)[number], { icon: IconName; es: string; en: string }> =
+  {
+    'Cisco CCNA': { icon: 'network', es: 'Redes', en: 'Networking' },
+    Dahua: { icon: 'camera', es: 'Videovigilancia', en: 'Video surveillance' },
+    Hikvision: { icon: 'camera', es: 'Videovigilancia', en: 'Video surveillance' },
+    Grandstream: { icon: 'phone', es: 'Telefonía IP', en: 'IP telephony' },
+    'FAA Part 107': {
+      icon: 'drone',
+      es: 'Piloto de dron en Estados Unidos',
+      en: 'U.S. drone pilot',
+    },
+    Adobe: { icon: 'pen', es: 'Diseño digital', en: 'Digital design' },
+  };
+
+const items = CERTIFICATIONS.map((name) => ({
+  name,
+  icon: DETAILS[name].icon,
+  area: DETAILS[name][lang],
+}));
+
+const T = {
+  es: {
+    title: 'Certificaciones',
+    subtitle: 'Acreditaciones vigentes que respaldan nuestro trabajo',
+  },
+  en: {
+    title: 'Certifications',
+    subtitle: 'Current credentials that back our work',
+  },
+}[lang];
+---
+
+<section id="certificaciones" class="section certifications" aria-labelledby="certificaciones-title">
+  <div class="section-container">
+    <h2 id="certificaciones-title" class="section-title fade-in">{T.title}</h2>
+    <p class="section-subtitle fade-in">{T.subtitle}</p>
+    <ul class="cert-list fade-in">
+      {items.map(({ name, icon, area }) => (
+        <li>
+          <span class="cert-icon" aria-hidden="true"><Icon name={icon} /></span>
+          <span class="cert-text">
+            <strong>{name}</strong>
+            <span>{area}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .certifications {
+    padding: 3.5rem 0;
+    background: var(--color-surface);
+  }
+
+  .certifications .section-subtitle {
+    margin-bottom: 1.75rem;
+  }
+
+  .cert-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cert-list li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid rgb(255 255 255 / 0.07);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-raised);
+  }
+
+  .cert-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 12px;
+    background: rgb(0 255 231 / 0.08);
+    color: var(--color-accent-cyan);
+    font-size: 1.35rem;
+  }
+
+  .cert-text {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .cert-text strong {
+    color: var(--color-text);
+    font-size: 1.05rem;
+  }
+
+  .cert-text span {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 900px) {
+    .cert-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .cert-list {
+      gap: 0.75rem;
+    }
+    .cert-list li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 1rem;
+    }
+  }
+
+  /* «Grandstream» no cabe en media pantalla de 320 px al tamaño normal. */
+  @media (max-width: 360px) {
+    .cert-list li {
+      padding: 0.8rem;
+    }
+    .cert-text strong {
+      font-size: 0.9rem;
+    }
+  }
+</style>

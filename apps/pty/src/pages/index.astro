@@ -6,7 +6,15 @@ import {
 } from '@prooq/config/company';
 import { SUITEHUB, SUITEHUB_FEATURED_VERTICALS } from '@prooq/config/suitehub';
 import { getTeam } from '@prooq/data-client/team';
-import { ChatFab, ContactForm, Hero, Icon, Starfield, WebPortfolio } from '@prooq/ui';
+import {
+  Certifications,
+  ChatFab,
+  ContactForm,
+  Hero,
+  Icon,
+  Starfield,
+  WebPortfolio,
+} from '@prooq/ui';
 import teamPhoto from '../assets/equipo-van.webp';
 import tallerScreen from '../assets/suitehub/hub-taller.webp';
 import HeroScreens from '../components/HeroScreens.astro';
@@ -293,6 +301,8 @@ const locationDetails = [
       </div>
     </div>
   </section>
+
+  <Certifications />
 
   <section id="portafolio" class="section section-portfolio">
     <div class="section-container">

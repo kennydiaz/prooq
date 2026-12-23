@@ -1,7 +1,14 @@
 ---
 import { GROUP_EXPERIENCE_YEARS } from '@prooq/config/company';
 import { getTeam } from '@prooq/data-client/team';
-import { ConstellationNetwork, ContactForm, Hero, Icon, WebPortfolio } from '@prooq/ui';
+import {
+  Certifications,
+  ConstellationNetwork,
+  ContactForm,
+  Hero,
+  Icon,
+  WebPortfolio,
+} from '@prooq/ui';
 import { HOME_SERVICES } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -133,6 +140,8 @@ const locationDetails = [
       </div>
     </div>
   </section>
+
+  <Certifications lang="en" />
 
   <section id="portafolio" class="section section-portfolio">
     <div class="section-container">
