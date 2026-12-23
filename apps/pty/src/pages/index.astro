@@ -7,6 +7,7 @@ import {
 import { SUITEHUB, SUITEHUB_FEATURED_VERTICALS } from '@prooq/config/suitehub';
 import { getTeam } from '@prooq/data-client/team';
 import { ChatFab, ContactForm, Hero, Starfield, WebPortfolio } from '@prooq/ui';
+import HeroScreens from '../components/HeroScreens.astro';
 import clientsData from '../data/clients.json';
 import { HOME_SERVICES } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -103,8 +104,9 @@ const locationDetails = [
     description="Cableado estructurado, seguridad electrónica, automatización y software para empresas en Panamá. Distribuidor principal de SuiteHub en el país."
     cta={{ label: 'Conoce SuiteHub', href: '#suitehub' }}
     secondaryCta={{ label: 'Contáctanos', href: '#contact' }}
-    tags={['🤖 Agentes IA', '📹 Seguridad electrónica', '🔌 Redes e infraestructura', '🧾 Facturación DGI']}
-  />
+  >
+    <HeroScreens slot="visual" />
+  </Hero>
 
   <section id="suitehub" class="section section-services suitehub-feature">
     <div class="section-container">

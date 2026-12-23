@@ -91,7 +91,7 @@ const host = (url: string): string => new URL(url).hostname.replace(/^www\./, ''
 
   .sites {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2.5rem 1.5rem;
     margin-top: 2rem;
   }
@@ -194,7 +194,7 @@ const host = (url: string): string => new URL(url).hostname.replace(/^www\./, ''
   }
 
   .compact .sites {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1.5rem 1rem;
   }
 
@@ -239,17 +239,17 @@ const host = (url: string): string => new URL(url).hostname.replace(/^www\./, ''
 
   @media (max-width: 1000px) {
     .web-portfolio:not(.compact) .sites {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .compact .sites {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 760px) {
     .compact .sites {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -261,7 +261,7 @@ const host = (url: string): string => new URL(url).hostname.replace(/^www\./, ''
 
   @media (max-width: 520px) {
     .compact .sites {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

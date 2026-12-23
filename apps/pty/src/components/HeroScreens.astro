@@ -1,0 +1,66 @@
+---
+/**
+ * Pantallas reales de SuiteHub para el hero de Panamá: el panel de HUB POS y, encima, el
+ * pedido de un cliente desde el celular. Son capturas de suitehub.net con datos de
+ * demostración (repo suitehub/plataforma/sitio, public/images/products/pos).
+ */
+import panel from '../assets/hero/hub-pos-panel.webp';
+import order from '../assets/hero/hub-pos-pedido.webp';
+---
+
+<figure class="screens">
+  <div class="stage">
+    <img
+      class="panel"
+      src={panel.src}
+      width={panel.width}
+      height={panel.height}
+      alt="Panel de HUB POS con las ventas, órdenes e inventario del día"
+      fetchpriority="high"
+    />
+    <img
+      class="phone"
+      src={order.src}
+      width={order.width}
+      height={order.height}
+      alt="Pedido de un cliente desde el menú digital, en el celular"
+    />
+  </div>
+  <figcaption>HUB POS, la versión de SuiteHub para restaurantes</figcaption>
+</figure>
+
+<style>
+  .screens {
+    margin: 0;
+  }
+
+  .stage {
+    position: relative;
+    padding: 0 0 13% 7%;
+  }
+
+  .panel {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  }
+
+  .phone {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 29%;
+    height: auto;
+    border: 5px solid #0a1833;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.55);
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    padding-left: 7%;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+</style>

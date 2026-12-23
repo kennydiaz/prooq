@@ -7,6 +7,7 @@
  * (el motivo de la marca) con las capacidades de la sucursal flotando alrededor.
  * Fondo transparente para que se vea el fondo animado de cada país. Sin JavaScript;
  * respeta prefers-reduced-motion.
+ * Con el slot `visual`, la imagen que reciba reemplaza la órbita (hoy, Panamá).
  */
 export interface HeroCta {
   label: string;
@@ -36,10 +37,11 @@ const titleParts =
     : { before: title, mark: '', after: '' };
 
 const orbitTags = tags.slice(0, 4);
+const hasVisual = Astro.slots.has('visual');
 ---
 
 <section class="hero">
-  <div class="hero-inner">
+  <div class:list={['hero-inner', { 'has-visual': hasVisual }]}>
     <div class="hero-copy">
       {eyebrow && (
         <p class="hero-eyebrow">
@@ -70,6 +72,9 @@ const orbitTags = tags.slice(0, 4);
       )}
     </div>
 
+    {hasVisual ? (
+    <div class="hero-image"><slot name="visual" /></div>
+    ) : (
     <div class="hero-visual" aria-hidden="true">
       <div class="orbit-glow"></div>
       <div class="orbit-ring ring-outer"><span class="orbit-node"></span><span class="orbit-node node-b"></span></div>
@@ -106,6 +111,7 @@ const orbitTags = tags.slice(0, 4);
       </svg>
       {orbitTags.map((tag, i) => <span class={`orbit-tag tag-${i + 1}`}>{tag}</span>)}
     </div>
+    )}
   </div>
 
   <div class="hero-scroll" aria-hidden="true"><span></span></div>
@@ -145,6 +151,14 @@ const orbitTags = tags.slice(0, 4);
     grid-template-columns: 1.1fr 0.9fr;
     gap: 3rem;
     align-items: center;
+  }
+
+  .hero-inner.has-visual {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+
+  .hero-image {
+    animation: hero-rise 0.9s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
   /* Entrada escalonada del texto */
@@ -463,8 +477,9 @@ const orbitTags = tags.slice(0, 4);
     .hero {
       padding: 130px 1.25rem 4.5rem;
     }
-    .hero-inner {
-      grid-template-columns: 1fr;
+    .hero-inner,
+    .hero-inner.has-visual {
+      grid-template-columns: minmax(0, 1fr);
       gap: 3.5rem;
     }
     .hero-visual {
