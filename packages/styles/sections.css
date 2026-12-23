@@ -420,3 +420,14 @@
 .service-card:target {
   border-color: var(--color-brand-light);
 }
+
+.service-link {
+  display: inline-block;
+  margin: 0.5rem 0 1rem;
+  color: var(--color-brand-light);
+  font-weight: 600;
+}
+
+.service-link:hover {
+  text-decoration: underline;
+}

@@ -23,6 +23,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <h3>{s.title}</h3>
             <p>{s.description}</p>
             <ul>{s.features.map((f) => <li>{f}</li>)}</ul>
+            {s.link && (
+              <a class="service-link" href={s.link.href} target="_blank" rel="noopener">{s.link.label} →</a>
+            )}
             <div class="service-cta">
               <NeonPriceSticker label="Cotización" price="Gratis" />
             </div>

@@ -9,10 +9,27 @@ export interface DigitalService {
   title: string;
   description: string;
   features: readonly string[];
+  /** Enlace a la página del producto, si la tiene. */
+  link?: { label: string; href: string };
   highlight?: boolean;
 }
 
 export const SERVICES: readonly DigitalService[] = [
+  {
+    icon: '📊',
+    id: 'suitehub',
+    title: 'SuiteHub',
+    description: 'Software de gestión para PYMEs que crece con tu negocio.',
+    features: [
+      'Ventas, inventario y reportes en un solo lugar',
+      'Versiones por tipo de negocio: taller, restaurante, tienda y más',
+      'Varias sucursales',
+      'Facturación digital conectada con el SENIAT',
+      'WhatsApp y tareas automáticas',
+    ],
+    link: { label: 'Conocer SuiteHub', href: 'https://suitehub.net/' },
+    highlight: true,
+  },
   {
     icon: '🌐',
     id: 'web',

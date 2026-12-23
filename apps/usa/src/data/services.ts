@@ -9,10 +9,27 @@ export interface DigitalService {
   title: string;
   description: string;
   features: readonly string[];
+  /** Enlace a la página del producto, si la tiene. */
+  link?: { label: string; href: string };
   highlight?: boolean;
 }
 
 export const SERVICES: readonly DigitalService[] = [
+  {
+    icon: '📊',
+    id: 'suitehub',
+    title: 'SuiteHub',
+    description: 'Business management software that grows with your company.',
+    features: [
+      'Sales, inventory and reports in one place',
+      'Versions by business type: auto shop, restaurant, retail and more',
+      'Multiple locations',
+      'WhatsApp and automated tasks',
+      'Available in English and Spanish',
+    ],
+    link: { label: 'Discover SuiteHub', href: 'https://suitehub.net/en/' },
+    highlight: true,
+  },
   {
     icon: '📹',
     id: 'security',
@@ -35,6 +52,20 @@ export const SERVICES: readonly DigitalService[] = [
       'Network design',
       'Switch & router config',
       'Maintenance plans',
+    ],
+  },
+  {
+    icon: '💻',
+    id: 'web',
+    title: 'Web Development',
+    description: 'Professional websites and web applications for businesses.',
+    features: [
+      'Landing pages',
+      'Corporate websites',
+      'E-commerce',
+      'Content management systems',
+      'Forms and integrations',
+      'SEO basics and analytics',
     ],
   },
   {
