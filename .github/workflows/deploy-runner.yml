@@ -1,0 +1,175 @@
+name: Deploy desde un runner
+
+# Lo llama deploy.yml. Compila y sube el sitio si Hostinger le responde a este
+# runner; si no, termina sin tocar nada y avisa en `conectado`.
+on:
+  workflow_call:
+    inputs:
+      ultimo:
+        description: Es el último runner. Si Hostinger no responde, el deploy falla.
+        type: boolean
+        default: false
+    outputs:
+      conectado:
+        description: "'true' si Hostinger respondió; 'false' si hay que probar otro runner."
+        value: ${{ jobs.build-deploy.outputs.conectado }}
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    outputs:
+      conectado: ${{ steps.ssh.outputs.conectado }}
+    steps:
+      # Primero, antes de instalar nada. Solo abre el puerto: no inicia sesión.
+      - name: Check Hostinger SSH
+        id: ssh
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          ULTIMO: ${{ inputs.ultimo }}
+        run: |
+          export PORT="${SSH_PORT:-65002}"
+          for wait in 10 20 0; do
+            if timeout 15 bash -c '</dev/tcp/$SSH_HOST/$PORT' 2>/dev/null; then
+              echo "Hostinger responde."
+              echo "conectado=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            [ "$wait" = 0 ] && break
+            echo "Hostinger no responde. Siguiente intento en ${wait} s."
+            sleep "$wait"
+          done
+          echo "conectado=false" >> "$GITHUB_OUTPUT"
+          if [ "$ULTIMO" = true ]; then
+            echo "::error::Hostinger no respondió por SSH a ninguno de los 3 runners. No se subió nada: relanza el deploy más tarde."
+            exit 1
+          fi
+          echo "::warning::Hostinger no responde a este runner. No se subió nada: sigue otro runner."
+
+      - uses: actions/checkout@v7
+        if: steps.ssh.outputs.conectado == 'true'
+
+      # Sin `version:` a proposito: action-setup v6 lee la version del campo
+      # packageManager (pnpm@9.15.0) del package.json. Definir ambos da error.
+      - uses: pnpm/action-setup@v6
+        if: steps.ssh.outputs.conectado == 'true'
+
+      - uses: actions/setup-node@v7
+        if: steps.ssh.outputs.conectado == 'true'
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        if: steps.ssh.outputs.conectado == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Setup SSH agent with deploy key
+        if: steps.ssh.outputs.conectado == 'true'
+        uses: webfactory/ssh-agent@v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.HOSTINGER_SSH_KEY }}
+
+      # IMPORTANTE: el API y las migraciones van ANTES del build. El blog es
+      # contenido de BD: cada app lo consulta al API en vivo durante `pnpm build`.
+      # Si construyéramos primero, el API aún no tendría la ruta /api/blog ni la
+      # tabla poblada y el blog saldría vacío. Orden correcto:
+      # desplegar API → migrar → build → desplegar frontends.
+      - name: Deploy API via rsync
+        if: steps.ssh.outputs.conectado == 'true'
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          set -euo pipefail
+          PORT="${SSH_PORT:-65002}"
+          SSH_CMD="ssh -p $PORT -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ConnectionAttempts=3"
+          # api.prooq.com tiene su document root en public_html/api/public,
+          # entonces el resto del Slim (src/, vendor/, composer.json) vive a
+          # nivel api/ (un dir arriba). Ojo: api/ sigue dentro de public_html
+          # de prooq.com; lo que la cierra por prooq.com/api/ es api/.htaccess.
+          API_ROOT="$SSH_USER@$SSH_HOST:~/domains/prooq.com/public_html/api"
+
+          # 1) api/public/ → ~/.../api/public/ (web-accessible)
+          # NO usar --delete porque .env vive ahi y no esta en el repo.
+          rsync -av --exclude '.env' -e "$SSH_CMD" \
+            api/public/ "$API_ROOT/public/"
+
+          # 2) api/src/ → ~/.../api/src/ (no expuesto, fuera del docroot)
+          rsync -av --delete -e "$SSH_CMD" \
+            api/src/ "$API_ROOT/src/"
+
+          # 3) composer.json (composer.lock se genera en remote con composer install).
+          # No incluimos composer.lock porque no se genera localmente — el proyecto
+          # no se instala con composer en dev (no hay PHP 8.3 local).
+          rsync -av -e "$SSH_CMD" \
+            api/composer.json "$API_ROOT/"
+
+          # 3b) .htaccess de api/: niega todo lo que llegue por prooq.com/api/
+          # (api/ esta dentro de public_html de prooq.com). api.prooq.com no
+          # pasa por aqui: su docroot es api/public/.
+          rsync -av -e "$SSH_CMD" \
+            api/.htaccess "$API_ROOT/"
+
+          # 4) bin/ (runner de migraciones) → ~/.../api/bin/ (fuera del docroot)
+          rsync -av --delete -e "$SSH_CMD" \
+            api/bin/ "$API_ROOT/bin/"
+
+          # 5) migraciones SQL → ~/.../api/migrations/ (las aplica bin/migrate.php)
+          rsync -av --delete -e "$SSH_CMD" \
+            db/migrations/ "$API_ROOT/migrations/"
+
+      - name: Install PHP deps and run DB migrations on remote
+        if: steps.ssh.outputs.conectado == 'true'
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          port: ${{ secrets.SSH_PORT }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          script: |
+            set -e
+            cd ~/domains/prooq.com/public_html/api
+            composer install --no-dev --optimize-autoloader --no-interaction
+            # Aplica las migraciones pendientes (idempotente; ignora USE/CREATE DATABASE).
+            php bin/migrate.php
+
+      # Ahora que el API en vivo ya expone /api/blog con la tabla poblada, el build
+      # puede traer los posts de cada sucursal y renderizarlos estáticos.
+      - name: Build all frontend apps
+        if: steps.ssh.outputs.conectado == 'true'
+        run: pnpm build
+
+      - name: Deploy frontend via rsync
+        if: steps.ssh.outputs.conectado == 'true'
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          set -euo pipefail
+          PORT="${SSH_PORT:-65002}"
+          # accept-new agrega la host key al primer encuentro sin prompt,
+          # evita un step separado de ssh-keyscan (que Hostinger a veces filtra
+          # desde IPs de cloud providers como GitHub Actions runners).
+          SSH_CMD="ssh -p $PORT -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ConnectionAttempts=3"
+          TARGET="$SSH_USER@$SSH_HOST"
+          ROOT="~/domains/prooq.com/public_html"
+
+          # Portal en raiz del dominio. NO --delete para preservar /api (subdir
+          # del subdominio api.prooq.com) + cualquier archivo gestionado por
+          # Hostinger (.ssl.txt, .htaccess auto-generado, etc).
+          rsync -av -e "$SSH_CMD" \
+            --exclude pty --exclude usa --exclude esp --exclude ven --exclude api --exclude admin \
+            apps/portal/dist/ "$TARGET:$ROOT/"
+
+          # 4 sucursales en subcarpetas dedicadas (--delete OK)
+          for country in pty usa esp ven; do
+            rsync -av --delete -e "$SSH_CMD" \
+              "apps/$country/dist/" "$TARGET:$ROOT/$country/"
+          done
+
+          # Admin CMS — panel de gestion en prooq.com/admin/ (--delete OK)
+          rsync -av --delete -e "$SSH_CMD" \
+            apps/admin/dist/ "$TARGET:$ROOT/admin/"
