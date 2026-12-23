@@ -32,6 +32,27 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.HOSTINGER_SSH_KEY }}
 
+      # A veces Hostinger no responde a la IP del runner y el SSH se agota. Se
+      # prueba la conexión antes de subir nada, con esperas cada vez más largas
+      # (unos 4 minutos en total). Solo abre el puerto: no inicia sesión.
+      - name: Wait for Hostinger SSH
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          export PORT="${SSH_PORT:-65002}"
+          for wait in 15 30 45 60 0; do
+            if timeout 15 bash -c '</dev/tcp/$SSH_HOST/$PORT' 2>/dev/null; then
+              echo "Hostinger responde."
+              exit 0
+            fi
+            [ "$wait" = 0 ] && break
+            echo "Hostinger no responde. Siguiente intento en ${wait} s."
+            sleep "$wait"
+          done
+          echo "::error::Hostinger no respondió por SSH en 5 intentos. No se subió nada: relanza el deploy para usar otro runner."
+          exit 1
+
       # IMPORTANTE: el API y las migraciones van ANTES del build. El blog es
       # contenido de BD: cada app lo consulta al API en vivo durante `pnpm build`.
       # Si construyéramos primero, el API aún no tendría la ruta /api/blog ni la
@@ -45,7 +66,7 @@ jobs:
         run: |
           set -euo pipefail
           PORT="${SSH_PORT:-65002}"
-          SSH_CMD="ssh -p $PORT -o StrictHostKeyChecking=accept-new"
+          SSH_CMD="ssh -p $PORT -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ConnectionAttempts=3"
           # api.prooq.com tiene su document root en public_html/api/public,
           # entonces el resto del Slim (src/, vendor/, composer.json) vive a
           # nivel api/ (un dir arriba). Ojo: api/ sigue dentro de public_html
@@ -111,7 +132,7 @@ jobs:
           # accept-new agrega la host key al primer encuentro sin prompt,
           # evita un step separado de ssh-keyscan (que Hostinger a veces filtra
           # desde IPs de cloud providers como GitHub Actions runners).
-          SSH_CMD="ssh -p $PORT -o StrictHostKeyChecking=accept-new"
+          SSH_CMD="ssh -p $PORT -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ConnectionAttempts=3"
           TARGET="$SSH_USER@$SSH_HOST"
           ROOT="~/domains/prooq.com/public_html"
 
